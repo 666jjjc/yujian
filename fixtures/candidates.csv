@@ -1,0 +1,7 @@
+domain,source,note
+examp1e.com,manual_import,同形字变体（1↔l）；占位域名，不建连
+example-download.com,crt_sh,含品牌原词的分发站；占位域名，不建连
+example-shop.cn,manual_import,模棱两可样本：含原词 + 换 TLD，页面无弱线索词
+example-soft.com,manual_import,抓取失败样本：无页面文件，应判 incomplete 而非低风险
+unrelated-news.org,manual_import,无关站点对照组：不应触发取证
+example.com,manual_import,官方站：应不触发

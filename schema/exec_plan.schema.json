@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://yujian.local/schema/exec_plan.schema.json",
+  "title": "exec_plan",
+  "description": "模型输出的执行计划。对应白皮书 §2.4：骨架约束阶段顺序，模型在骨架内生成并改写计划，预算由代码护栏控制。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "steps", "budget"],
+  "properties": {
+    "type": { "const": "exec_plan" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/step" }
+    },
+    "budget": { "$ref": "#/definitions/budget" }
+  },
+  "definitions": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "reason"],
+      "properties": {
+        "stage": {
+          "enum": [
+            "candidate_pool",
+            "domain_features",
+            "fetch_head",
+            "kb_search",
+            "structure_compare",
+            "judge",
+            "report"
+          ]
+        },
+        "reason": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "targets": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requests_used", "requests_limit"],
+      "properties": {
+        "requests_used": { "type": "integer", "minimum": 0 },
+        "requests_limit": { "type": "integer", "minimum": 0, "maximum": 200 }
+      }
+    }
+  }
+}

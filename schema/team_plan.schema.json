@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://yujian.local/schema/team_plan.schema.json",
+  "title": "team_plan",
+  "description": "模型输出的组队决策。对应白皮书 §2.2：四个角色是工具箱，阵容由模型决定。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "task", "members", "rationale"],
+  "properties": {
+    "type": { "const": "team_plan" },
+    "task": { "type": "string", "minLength": 1 },
+    "members": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["retriever", "collector", "judge", "reporter"] }
+    },
+    "rationale": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://yujian.local/schema/evidence.schema.json",
+  "title": "evidence",
+  "description": "单条可追溯材料。对应白皮书 §2.7.1 引用规则：文本存原始文本+字符偏移，图像存 SHA-256+坐标框。偏移量随 signal 的 raw_value 保存，不重复存放在这里。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "source_url", "fetched_at", "content_path", "sha256", "note"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ev_[0-9]{3,}$" },
+    "kind": { "enum": ["text", "image"] },
+    "source_url": { "type": "string", "minLength": 1 },
+    "fetched_at": { "type": "string", "minLength": 10 },
+    "content_path": { "type": "string", "minLength": 1 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "note": { "type": "string" }
+  }
+}

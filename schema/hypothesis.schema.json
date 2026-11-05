@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://yujian.local/schema/hypothesis.schema.json",
+  "title": "hypothesis",
+  "description": "Self-Loop 中模型提出的新取证假设。对应白皮书 §2.5：每轮 ≤1 条，最多 3 轮，且必须落在已授权工具上。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "round", "question", "tool", "tool_args", "expected_signal", "rationale"],
+  "properties": {
+    "type": { "const": "hypothesis" },
+    "round": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "question": { "type": "string", "minLength": 1 },
+    "tool": {
+      "enum": [
+        "crt_query",
+        "tld_variants",
+        "whois_lookup",
+        "fetch_head",
+        "extract_text",
+        "screenshot",
+        "kb_search",
+        "edit_distance",
+        "homoglyph_check",
+        "keyword_match",
+        "structure_compare"
+      ]
+    },
+    "tool_args": { "type": "object" },
+    "expected_signal": { "type": "string", "minLength": 1 },
+    "rationale": { "type": "string", "minLength": 1 }
+  }
+}

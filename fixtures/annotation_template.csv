@@ -1,0 +1,4 @@
+sample_id,domain,brand,source,collected_at,http_status,title,has_download_entry,has_icp,label_a,label_b,final_label,notes,disagreement_reason
+S001,example.com,example,official_site,2026-11-06T10:00:00+08:00,200,Example 官方网站,是,是,not_imitate,not_imitate,not_imitate,示例行，标完删掉,
+S002,examp1e.com,example,manual_import,2026-11-06T10:05:00+08:00,200,Example 绿色版下载,是,否,imitate,imitate,imitate,示例行：同形字变体，人工导入而非系统发现,
+S003,example-soft.com,example,manual_import,2026-11-06T10:10:00+08:00,,,未取到,,,undetermined,undetermined,undetermined,示例行：抓取失败，信息不足,

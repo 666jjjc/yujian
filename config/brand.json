@@ -1,0 +1,8 @@
+{
+  "brand": "example",
+  "brand_label": "example",
+  "official_domains": ["example.com"],
+  "official_download_url": "https://example.com/download",
+  "source_note": "占位品牌。等队友确定真实品牌后替换本文件；official_domains 必须注明来源（官方站直接观察 / 企业公告），不许凭印象填。",
+  "placeholder": true
+}

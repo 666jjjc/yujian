@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://yujian.local/schema/verdict.schema.json",
+  "title": "verdict",
+  "description": "单目标的证据链。对应白皮书 §2.7.1。四分数分离：screen_score 不在本文件里（属候选行），本文件只承载最终标签所需的 heuristic_score + evidence_status + decision_mode + conclusion。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target",
+    "official",
+    "run_mode",
+    "rule_version",
+    "evidence_status",
+    "decision_mode",
+    "heuristic_score",
+    "depth",
+    "signals",
+    "self_loop_rounds",
+    "conclusion",
+    "disclaimer"
+  ],
+  "properties": {
+    "target": { "type": "string", "minLength": 3 },
+    "official": { "type": "string", "minLength": 3 },
+    "run_mode": { "enum": ["live", "offline_fixture"] },
+    "rule_version": { "type": "string", "minLength": 1 },
+    "evidence_status": { "enum": ["complete", "incomplete", "conflicting"] },
+    "decision_mode": { "enum": ["online", "degraded"] },
+    "heuristic_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "depth": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "self_loop_rounds": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "signals": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/signal" }
+    },
+    "conclusion": { "enum": ["suspect", "undetermined", "not_triggered"] },
+    "disclaimer": { "const": "本报告为技术风险提示，不构成法律定性" }
+  },
+  "definitions": {
+    "signal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "raw_value", "weight", "weighted", "judge", "evidence_ref", "verified"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "raw_value": {},
+        "weight": { "type": "integer", "minimum": 0 },
+        "weighted": { "type": "integer", "minimum": 0 },
+        "judge": { "type": "string", "minLength": 1 },
+        "evidence_ref": { "type": "string", "pattern": "^ev_[0-9]{3,}$" },
+        "verified": { "type": "boolean" },
+        "verify_note": { "type": "string" }
+      }
+    }
+  }
+}
