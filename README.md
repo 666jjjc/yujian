@@ -8,8 +8,19 @@
 
 ```powershell
 python scripts/run_minimal_loop.py          # 端到端跑一遍
-python -m unittest discover -s tests -t .   # 45 个测试
+python -m unittest discover -s tests -t .   # 自动发现全部测试
 ```
+
+## 前后端分离演示
+
+前端静态资源位于 `frontend/`，后端 API 位于 `backend/`。服务使用 Python 标准库，同时托管页面和同源 JSON API，不需要安装第三方依赖。
+
+```powershell
+python -m backend.app                 # http://127.0.0.1:8000
+python -m unittest discover -s tests -t .
+```
+
+`POST /api/scans` 接收 `{ "official_domain": "example.com", "brand_label": "example", "candidates": ["examp1e.com"] }`，返回评分、结论、证据索引和审计事件。每次运行分别保存到 `data/scans/<scan_id>/`。当前 API 只支持离线 fixture 模式，不会访问真实网站；`GET /api/health` 可检查服务状态。
 
 零第三方依赖（不用 jsonschema / pytest），Python 3.11+，本机 3.14.3 验证通过。
 理由：白皮书附录 B 要求"干净机器按说明装一次不报错"，少一个 pip 依赖就少一处翻车。
@@ -30,6 +41,8 @@ python -m unittest discover -s tests -t .   # 45 个测试
 | `fixtures/` | 6 个占位域名 + 3 个假页面，**不对应任何真实站点** |
 | `tests/` | 45 个用例，含篡改证据必须 failed 的回归测试 |
 | `out/` | 运行产物：`candidates_scored.csv` / `verdicts.json` / `audit.jsonl` / `evidence/` |
+| `backend/` | 标准库 HTTP API 与本地服务入口 |
+| `frontend/` | 独立静态前端资源 |
 
 ## 跑出来的结果（fixtures 上）
 
