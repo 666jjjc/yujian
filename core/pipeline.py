@@ -125,7 +125,8 @@ def build_chain(target: str, official: str, analysis: dict, facts_ref: str,
 
 def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path | str,
         page_provider, audit: AuditLog, decision_mode: str = "degraded",
-        run_mode: str = "offline_fixture", budget: Budget | None = None) -> dict:
+        run_mode: str = "offline_fixture", budget: Budget | None = None,
+        progress=None) -> dict:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     budget = budget or Budget()
@@ -139,11 +140,20 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
         target = row["domain"]
         started = time.perf_counter()
 
+        def report(step: int, label: str) -> None:
+            if progress:
+                progress({"step": step, "label": label, "target": target})
+
+        report(0, "规划核验维度")
+
         analysis = features.analyze(target, official, brand_label)
         audit.log("tool_call", tool="domain_features",
                   args={"candidate": target, "official": official},
                   result={"screen_score": analysis["screen_score"], "level": analysis["level"]},
                   duration_ms=round((time.perf_counter() - started) * 1000, 2))
+        audit.log("agent_handoff", agent="retriever", status="complete",
+                  input={"candidate": target},
+                  output={"screen_score": analysis["screen_score"], "level": analysis["level"]})
         scored.append({
             "domain": target,
             "source": row.get("source", ""),
@@ -152,6 +162,7 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
             "level": analysis["level"],
             "signal_count": len(analysis["breakdown"]),
         })
+        report(1, "完成域名特征分析")
 
         facts_ref = store.add_facts(
             {"official": official, "candidate": target, "brand_label": brand_label},
@@ -160,23 +171,54 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
         page_text = None
         page_ref = None
         depth = 1
+        retry_count = 0
+        report(2, "建立域名事实证据")
 
         if analysis["level"] >= 2:
-            budget.spend()
-            fetch_started = time.perf_counter()
-            page_text = page_provider(target)
-            audit.log("tool_call", tool="fetch_head",
-                      args={"target": target},
-                      result={"ok": page_text is not None,
-                              "chars": len(page_text) if page_text else 0},
-                      duration_ms=round((time.perf_counter() - fetch_started) * 1000, 2))
+            for attempt in range(2):
+                if budget.used >= budget.limit:
+                    audit.log("budget_blocked", target=target, limit=budget.limit,
+                              reason="页面取证预算已用尽")
+                    report(3, "请求预算已用尽，保留不完整证据")
+                    break
+                if attempt:
+                    retry_count = attempt
+                    report(3, "验证反馈：页面取证重试 1/1")
+                    audit.log("feedback_retry", target=target, loop=attempt,
+                              reason="页面样本暂不可用", action="retry_page_evidence")
+                else:
+                    report(3, "读取离线页面样本")
+                budget.spend()
+                fetch_started = time.perf_counter()
+                try:
+                    page_text = page_provider(target)
+                    error = None
+                except (OSError, TimeoutError) as exc:
+                    page_text = None
+                    error = str(exc)
+                audit.log("tool_call", tool="fetch_head",
+                          args={"target": target, "attempt": attempt + 1},
+                          result={"ok": page_text is not None,
+                                  "chars": len(page_text) if page_text else 0,
+                                  **({"error": error} if error else {})},
+                          duration_ms=round((time.perf_counter() - fetch_started) * 1000, 2))
+                if page_text is not None:
+                    break
             depth = 2
             if page_text is not None:
                 page_ref = store.add_text(page_text, source_url=f"https://{target}/",
                                           note="page_text")["id"]
+        else:
+            report(3, "当前风险档位无需页面取证")
+
+        audit.log("agent_handoff", agent="collector", status="complete",
+                  input={"candidate": target, "depth": depth},
+                  output={"facts_ref": facts_ref, "page_ref": page_ref,
+                          "page_available": page_text is not None})
 
         chain = build_chain(target, official, analysis, facts_ref, page_text, page_ref,
                             depth, decision_mode, run_mode)
+        report(4, "整理风险线索")
 
         audit.log("score_calc", target=target, rule_version=features.RULE_VERSION,
                   screen_score=analysis["screen_score"],
@@ -186,18 +228,30 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
 
         verify_stats = verify_chain(chain, store, depth=depth,
                                     fetch_failed=(analysis["level"] >= 2 and page_text is None))
+        chain["self_loop_rounds"] = retry_count
+        report(5, "校验线索与证据引用")
         audit.log("verify_result", target=target,
                   evidence_status=chain["evidence_status"],
                   verified_score=verify_stats["verified_score"],
                   results=verify_stats["results"])
+        audit.log("agent_handoff", agent="judge", status="complete",
+                  input={"signal_count": len(chain["signals"])},
+                  output={"evidence_status": chain["evidence_status"],
+                          "verified_score": verify_stats["verified_score"]})
 
         finalize(chain, depth)
         check(chain, depth, budget.used, analysis["screen_score"])
+        report(6, "生成审慎结论")
 
         audit.log("verdict", target=target, conclusion=chain["conclusion"],
                   heuristic_score=chain["heuristic_score"],
                   evidence_status=chain["evidence_status"], depth=depth)
+        audit.log("agent_handoff", agent="reporter", status="complete",
+                  input={"target": target, "audit_events": audit.seq},
+                  output={"conclusion": chain["conclusion"],
+                          "evidence_status": chain["evidence_status"]})
         verdicts.append(chain)
+        report(7, "核验报告已生成")
 
     store.save()
     summary = {

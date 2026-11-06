@@ -3,48 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f6f4">
-  <title>域鉴 · 风险研判</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <meta name="theme-color" content="#04060a">
+  <title>域鉴 · 下载之前，先验一遍</title>
+  <link rel="stylesheet" href="/styles.css?v=20261106-18">
+  <script src="/app.js?v=20261106-18" defer></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="/" aria-label="域鉴首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span><strong>域鉴</strong><small>DOMAIN REVIEW</small></span></a>
-      <div class="side-label">工作区</div>
-      <a class="nav-item active" href="#scan"><span class="nav-icon">⌕</span>风险研判</a>
-      <div class="side-label side-label-lower">运行环境</div>
-      <div class="environment"><span class="status-dot"></span><span><b id="connection-label">正在连接</b><small>离线样例模式</small></span></div>
-      <div class="sidebar-footer">域名仿冒风险分析<br>仅供技术参考与人工复核</div>
-    </aside>
-    <main class="main-content">
-      <header class="topbar"><div class="breadcrumb">工作区 <span>/</span> 风险研判</div><div class="topbar-right"><span class="mode-tag"><span class="status-dot"></span>离线样例</span></div></header>
-      <section class="page-heading" id="scan"><div><p class="eyebrow">DOMAIN INTELLIGENCE</p><h1>风险研判</h1><p class="heading-copy">导入候选域名，生成可复核的特征评分与证据链。</p></div><button class="button button-quiet" id="load-sample" type="button" title="载入演示候选">载入样例</button></section>
-      <section class="workspace-grid" aria-label="扫描任务">
-        <form class="scan-form" id="scan-form">
-          <div class="section-head"><div><span class="step-number">01</span><h2>扫描配置</h2></div><span class="section-note">所有字段必填</span></div>
-          <label class="field-label" for="brand-label">品牌标识</label><input id="brand-label" name="brand_label" type="text" value="example" maxlength="63" required autocomplete="off">
-          <label class="field-label" for="official-domain">官方域名</label><input id="official-domain" name="official_domain" type="text" value="example.com" required autocomplete="off" spellcheck="false">
-          <div class="field-label-row"><label class="field-label" for="candidate-domains">候选域名</label><span id="candidate-count">6 个域名</span></div>
-          <textarea id="candidate-domains" name="candidates" rows="8" required spellcheck="false">examp1e.com&#10;example-download.com&#10;example-shop.cn&#10;example-soft.com&#10;unrelated-news.org&#10;example.com</textarea>
-          <p class="field-help">每行一个域名。当前使用本地页面样例，不会发起外部网络请求。</p>
-          <div class="form-footer"><span id="form-error" class="form-error" role="alert"></span><button class="button button-primary" id="submit-scan" type="submit"><span class="button-icon">↗</span>开始研判</button></div>
+  <svg class="noise-def" aria-hidden="true"><filter id="grain-filter"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter></svg>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-nav">
+    <a class="brand" href="#top" aria-label="域鉴首页">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22 9 11l8-4 7 5 5 8M9 11l8 11 7-10M5 22h12" /></svg><span>域鉴</span>
+    </a>
+    <nav aria-label="页面导航"><a href="#agents">Agent 团队</a><a href="#workflow">工作流</a><a href="#evidence">运行监控</a></nav>
+    <button class="nav-cta" id="open-settings" type="button" aria-haspopup="dialog">设置</button>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <svg class="ridge" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="ridge-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#04060a" stop-opacity="0"/><stop offset=".4" stop-color="#04060a" stop-opacity=".88"/><stop offset="1" stop-color="#020306"/></linearGradient></defs>
+        <path d="M0 154 52 138 88 148 139 101 174 122 217 110 252 144 300 119 338 137 377 90 411 105 452 145 492 126 536 152 571 114 607 123 651 95 688 122 723 140 768 117 814 149 858 105 895 126 941 111 982 149 1021 132 1058 142 1099 91 1134 118 1178 104 1214 137 1258 117 1297 148 1341 121 1385 137 1440 117 1440 260 0 260Z" fill="url(#ridge-fill)"/>
+        <g fill="#020306" opacity=".8"><path d="m170 126 12-22 12 22zm-9 9 11-19 11 19zm401-17 10-19 10 19zm-8 9 9-17 9 17zm707-14 11-21 11 21zm-9 10 9-17 9 17z"/></g>
+      </svg>
+      <div class="hero-content">
+        <h1 id="hero-title">域鉴</h1>
+        <p class="hero-subtitle">一个帮你鉴别网站的网站</p>
+        <form id="scan-form" class="probe-form">
+          <label for="target-url" class="visually-hidden">可疑网址</label>
+          <input id="target-url" name="target_url" type="text" inputmode="url" placeholder="粘贴一个可疑的下载页地址" autocomplete="url" required>
+          <button id="submit-scan" type="submit">开始核验 <span aria-hidden="true">→</span></button>
+          <div class="form-progress" aria-hidden="true"><span id="progress-fill"></span></div>
         </form>
-        <section class="results-panel" aria-live="polite">
-          <div class="section-head result-head"><div><span class="step-number">02</span><h2>研判结果</h2></div><span id="result-run-id" class="run-id">尚无运行记录</span></div>
-          <div id="empty-state" class="empty-state"><div class="empty-mark" aria-hidden="true"><span></span><span></span><span></span></div><strong>等待候选域名</strong><p>提交扫描配置后，结果会显示在这里。</p></div>
-          <div id="loading-state" class="loading-state" hidden><span class="spinner"></span><span>正在生成证据链…</span></div>
-          <div id="result-content" hidden>
-            <div class="metrics" id="metrics"></div>
-            <div class="table-wrap"><table><thead><tr><th>候选域名</th><th>初筛分</th><th>证据分</th><th>证据状态</th><th>结论</th></tr></thead><tbody id="results-body"></tbody></table></div>
-            <section class="detail-section"><div class="detail-heading"><div><h3 id="detail-title">证据详情</h3><p id="detail-subtitle">选择候选域名查看验证记录</p></div><span class="verified-count" id="verified-count"></span></div><div id="signal-list" class="signal-list"><div class="detail-empty">选择上方一行查看信号与证据引用。</div></div><div id="evidence-list" class="evidence-list"></div></section>
-            <section class="audit-section"><div class="audit-heading"><h3>审计轨迹</h3><span id="audit-count">0 条事件</span></div><div id="audit-list" class="audit-list"></div></section>
-          </div>
-        </section>
-      </section>
-      <footer class="disclaimer">本报告为技术风险提示，不构成法律定性。所有结论均需人工复核。</footer>
-    </main>
+        <div class="form-under"><button id="sample-link" type="button">示例入口 · 可直接核验</button><span id="step-label" role="status" aria-live="polite">离线演示 · 不访问目标网站</span><span id="elapsed-time">0.0s</span></div>
+      </div>
+      <div class="hero-bottom"><span></span><a href="#problem" aria-label="向下滚动">↓</a><span></span></div>
+    </section>
+
+    <section class="story-section agents-section" id="agents">
+      <div class="section-inner">
+        <div class="section-heading"><div><p class="section-index">01 / AGENT DEFINITIONS</p><h2>先组队，再交叉核验。</h2></div><p class="section-note">角色各有边界<br>证据在团队间流转</p></div>
+        <div class="planner-line"><span class="module-index">PLANNER</span><strong>规划 Agent</strong><span>可选模型生成 team_plan，为本次核验提出角色建议</span><b id="team-status">等待任务</b></div>
+        <div class="agent-roster">
+          <article class="agent-profile" data-agent="retriever"><span class="module-index">01 · RETRIEVER</span><h3>检索 Agent</h3><p>计算域名相似度与风险档位，按阈值决定是否继续取证。</p><small>domain_features · 规则执行</small></article>
+          <article class="agent-profile" data-agent="collector"><span class="module-index">02 · COLLECTOR</span><h3>取证 Agent</h3><p>读取离线页面样本，保存域名事实与原始文本，生成 SHA-256 指纹。</p><small>fixture provider · EvidenceStore</small></article>
+          <article class="agent-profile" data-agent="judge"><span class="module-index">03 · JUDGE</span><h3>判定 Agent</h3><p>独立复算信号、校验证据引用；证据不完整时拒绝风险定性。</p><small>Verifier · Guardrails</small></article>
+          <article class="agent-profile" data-agent="reporter"><span class="module-index">04 · REPORTER</span><h3>报告 Agent</h3><p>汇总结论、证据与审计轨迹，输出可复查的核验报告。</p><small>verdict · audit.jsonl</small></article>
+        </div>
+        <p class="architecture-note">模型提出角色建议；检索、取证、判定与报告由本地规则 Agent 按固定护栏协作执行。目标网站不会被访问。</p>
+      </div>
+    </section>
+
+    <section class="story-section orchestration-section" id="workflow">
+      <div class="section-inner">
+        <div class="section-heading"><div><p class="section-index">02 / WORKFLOW ORCHESTRATION</p><h2>共享上下文，按序接力。</h2></div><p class="section-note">每个阶段有明确输入<br>每次交接留下审计记录</p></div>
+        <div class="agent-rail" id="agent-rail">
+          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M42 48H958"/></svg>
+          <div class="agent-node"><i></i><span>组队</span></div><div class="agent-node"><i></i><span>检索</span></div><div class="agent-node"><i></i><span>调度</span></div><div class="agent-node"><i></i><span>取证</span></div><div class="agent-node"><i></i><span>抽取</span></div><div class="agent-node"><i></i><span>复核</span></div><div class="agent-node"><i></i><span>护栏</span></div><div class="agent-node"><i></i><span>报告</span></div>
+        </div>
+        <p class="rail-caption" id="rail-caption">等待一次核验</p>
+      </div>
+    </section>
+
+    <section class="story-section scheduling-section" id="scheduling">
+      <div class="section-inner">
+        <div class="section-heading"><div><p class="section-index">03 / TASK SCHEDULING & EXECUTION</p><h2>风险决定取证深度。</h2></div><p class="section-note">按需调度<br>请求预算有上限</p></div>
+        <div class="dispatch-flow">
+          <div class="dispatch-origin"><span class="module-index">INPUT</span><strong>候选域名</strong><small>逐个进入任务队列</small></div>
+          <div class="dispatch-gate"><span class="module-index">SCREEN SCORE</span><strong>特征评分</strong><small>编辑距离 · 同形字 · 词根</small></div>
+          <div class="dispatch-branches"><div><b>低于取证阈值</b><span>保留初筛结果<br>不读取页面</span></div><div><b>达到取证阈值</b><span>调用取证 Agent<br>读取离线页面样本</span></div></div>
+          <div class="dispatch-guard"><span class="module-index">BUDGET GUARD</span><strong><span id="budget-used">0</span> / 200</strong><small>本次请求预算</small></div>
+        </div>
+        <p class="architecture-note">任务逐个执行；模型不可跳过调度阈值、请求预算或证据护栏。</p>
+      </div>
+    </section>
+
+    <section class="evidence-section" id="evidence">
+      <div class="section-inner">
+        <div class="section-heading"><div><p class="section-index">04 / VALIDATION & MONITORING</p><h2>每个结论，都能回查。</h2></div><div id="verdict-stamp" class="verdict-stamp">等待核验</div></div>
+        <div class="evidence-toolbar"><span id="evidence-context">离线演示数据 · 暂无证据</span><div><button id="verify-chain" type="button" disabled>校验全链</button><button id="tamper-evidence" type="button" disabled>篡改证据</button><button id="reset-evidence" type="button">重置</button></div></div>
+        <div class="evidence-table-wrap"><table class="evidence-table"><colgroup><col style="width:14%"><col style="width:18%"><col style="width:20%"><col style="width:34%"><col style="width:14%"></colgroup><thead><tr><th>编号</th><th>类型</th><th>来源</th><th>SHA-256</th><th>状态</th></tr></thead><tbody id="evidence-rows"><tr class="empty-row"><td colspan="5">粘贴网址并完成核验后，证据会出现在这里。</td></tr></tbody></table></div>
+        <p class="chain-message" id="chain-message" aria-live="polite"></p>
+        <div class="audit-monitor"><div class="audit-heading"><div><span class="module-index">LIVE TRACE</span><h3>运行审计</h3></div><span id="audit-count">等待事件</span></div><ol id="audit-events" class="audit-events"><li class="audit-empty">核验开始后，团队决策、工具调用与验证结果会依时间顺序记录。</li></ol></div>
+      </div>
+    </section>
+
+    <section class="story-section feedback-section" id="feedback">
+      <div class="section-inner">
+        <div class="section-heading"><div><p class="section-index">05 / FEEDBACK & OPTIMIZATION</p><h2>执行之后，还要复核。</h2></div><p class="section-note">最多一次反馈重试<br>失败保留，不伪造完整</p></div>
+        <div class="feedback-cycle" aria-label="计划、执行、验证、反馈的有界闭环">
+          <div><span>01</span><strong>执行</strong><small>读取页面证据</small></div><b aria-hidden="true">→</b>
+          <div><span>02</span><strong>验证</strong><small>检查来源与指纹</small></div><b aria-hidden="true">→</b>
+          <div class="feedback-action"><span>03</span><strong>反馈修正</strong><small>取证失败时重试一次</small></div><b aria-hidden="true">↺</b>
+          <div><span>04</span><strong>收敛</strong><small>完整才允许风险定性</small></div>
+        </div>
+        <p class="feedback-state" id="feedback-state" role="status">本次闭环尚未运行</p>
+      </div>
+    </section>
+
+    <section class="closing-section"><p class="section-index">DOMAIN REVIEW · OFFLINE FIXTURE</p><h2>结论有据，<br>判断有边界。</h2><a href="#top">回到核验入口 ↑</a><p class="disclaimer">本报告为技术风险提示，不构成法律定性。所有结果供人工复核。</p></section>
+  </main>
+
+  <div id="veil" class="veil" aria-hidden="true">
+    <div class="verdict-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <p id="overlay-kicker" class="overlay-kicker">SCAN REVIEW · RISK SIGNALS</p><h2 id="overlay-title">发现需复核的风险信号。</h2><p id="overlay-summary" class="overlay-summary"></p>
+      <div class="overlay-stats"><div><strong id="overlay-evidence-count">0</strong><span>条证据</span></div><div><strong id="overlay-verified-count">0/0</strong><span>指纹一致</span></div><div><strong id="overlay-rounds">0</strong><span>循环轮次</span></div></div>
+      <div class="overlay-actions"><button id="view-evidence" type="button">查看证据链</button><button id="scan-another" type="button">再验一个</button></div>
+    </div>
   </div>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <form id="settings-form" method="dialog">
+      <div class="settings-heading"><div><p class="section-index">LOCAL CONFIGURATION</p><h2 id="settings-title">核验设置</h2><p class="settings-intro">核验基准与协同模型</p></div><button id="close-settings" class="dialog-close" type="button" aria-label="关闭设置">×</button></div>
+      <section class="setting-group" aria-labelledby="verification-settings-title">
+        <div class="setting-group-heading"><span>01</span><h3 id="verification-settings-title">核验基准</h3></div>
+        <div class="setting-grid">
+          <label class="setting-field" for="official-domain">官方参考域名<input id="official-domain" name="official_domain" value="example.com" autocomplete="url" required></label>
+          <label class="setting-field" for="brand-label">品牌名称<input id="brand-label" name="brand_label" value="example" maxlength="63" autocomplete="organization"></label>
+        </div>
+      </section>
+      <section class="setting-group" aria-labelledby="model-settings-title">
+        <div class="setting-group-heading"><span>02</span><h3 id="model-settings-title">模型服务</h3></div>
+        <label class="setting-field" for="api-base-url">API 地址<input id="api-base-url" name="api_base_url" type="url" value="https://api.openai.com/v1" placeholder="https://api.example.com/v1" autocomplete="url"></label>
+        <div class="setting-grid">
+          <label class="setting-field" for="model-name">模型名称<input id="model-name" name="model" placeholder="例如 gpt-4o-mini" autocomplete="off"></label>
+          <label class="setting-field" for="api-key">API Key<input id="api-key" name="api_key" type="password" placeholder="输入服务密钥" autocomplete="off"></label>
+        </div>
+        <label class="agent-setting" for="agent-enabled"><span><strong>启用 Agent 团队规划</strong><small>调用模型生成本次核验 team_plan</small></span><input id="agent-enabled" name="agent_enabled" type="checkbox"></label>
+      </section>
+      <p class="settings-notice">API Key 保存在本机浏览器且未加密；启用 Agent 后会经本站后端发送至所填模型服务。共享设备请勿填写，远程部署请使用 HTTPS。模型仅规划团队，事实取证与风险结论仍由规则完成。</p>
+      <div class="settings-actions"><button id="dismiss-settings" type="button">稍后设置</button><button class="settings-save" type="submit">保存设置</button></div>
+    </form>
+  </dialog>
 </body>
 </html>

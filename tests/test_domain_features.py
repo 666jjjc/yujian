@@ -42,6 +42,17 @@ class AnalyzeTest(unittest.TestCase):
         self.assertEqual(result["level"], 1)
         self.assertEqual(result["breakdown"], [])
 
+    def test_ip_literal_is_not_scored_as_a_brand_domain(self):
+        result = features.analyze("127.0.0.1", self.official)
+        self.assertEqual(result["screen_score"], 0)
+        self.assertEqual(result["level"], 1)
+        self.assertEqual(result["breakdown"], [])
+
+    def test_ipv6_literal_is_not_scored_as_a_brand_domain(self):
+        result = features.analyze("2001:db8::1", self.official)
+        self.assertEqual(result["screen_score"], 0)
+        self.assertEqual(result["breakdown"], [])
+
     def test_homoglyph_variant_reaches_level_two(self):
         result = features.analyze("examp1e.com", self.official)
         self.assertEqual(result["screen_score"], 55)

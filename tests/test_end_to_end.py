@@ -6,7 +6,7 @@ from pathlib import Path
 
 from core.audit import AuditLog
 from core.evidence import EvidenceStore
-from core.pipeline import fixture_page_provider, load_brand, load_candidates, run
+from core.pipeline import Budget, fixture_page_provider, load_brand, load_candidates, run
 from core.schema_lite import validate_file
 from tests._tmpdir import drop_tmp, make_tmp
 
@@ -52,8 +52,8 @@ class EndToEndTest(unittest.TestCase):
             self.assertEqual(errors, [], f"{verdict['target']} 不符合 schema: {errors}")
 
     def test_request_budget_respected(self):
-        # 只有 level>=2 的目标才发请求：4 个
-        self.assertEqual(self.result["summary"]["requests_used"], 4)
+        # 高风险候选读取离线样本；缺失样本触发一次受预算约束的重试。
+        self.assertEqual(self.result["summary"]["requests_used"], 5)
         self.assertLess(self.result["summary"]["requests_used"],
                         self.result["summary"]["requests_limit"])
 
@@ -68,12 +68,55 @@ class EndToEndTest(unittest.TestCase):
                   for line in (self.out / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
         for expected in ("tool_call", "score_calc", "verify_result", "verdict"):
             self.assertIn(expected, events)
+        records = [json.loads(line) for line in
+                   (self.out / "audit.jsonl").read_text(encoding="utf-8").splitlines()]
+        roles = {record["agent"] for record in records if record["event"] == "agent_handoff"}
+        self.assertEqual(roles, {"retriever", "collector", "judge", "reporter"})
 
     def test_fixture_mode_is_marked(self):
         for verdict in self.result["verdicts"]:
             self.assertEqual(verdict["run_mode"], "offline_fixture")
             self.assertEqual(verdict["decision_mode"], "degraded")
             self.assertEqual(verdict["disclaimer"], "本报告为技术风险提示，不构成法律定性")
+
+    def test_feedback_retry_recovers_after_first_page_sample_failure(self):
+        out = self.tmp / "retry"
+        audit = AuditLog(out / "audit.jsonl")
+        samples = iter((None, "页面样本恢复后仍无强风险词"))
+        result = run(self.brand, [{"domain": "examp1e.com"}], EvidenceStore(out / "evidence"),
+                     out, lambda _domain: next(samples), audit)
+        verdict = result["verdicts"][0]
+        events = [json.loads(line) for line in (out / "audit.jsonl").read_text(
+            encoding="utf-8").splitlines()]
+        self.assertEqual(verdict["self_loop_rounds"], 1)
+        self.assertEqual(verdict["evidence_status"], "complete")
+        self.assertEqual(result["summary"]["requests_used"], 2)
+        self.assertIn("feedback_retry", [event["event"] for event in events])
+
+    def test_feedback_retry_keeps_conclusion_cautious_when_sample_stays_missing(self):
+        out = self.tmp / "retry-missing"
+        audit = AuditLog(out / "audit.jsonl")
+        result = run(self.brand, [{"domain": "examp1e.com"}], EvidenceStore(out / "evidence"),
+                     out, lambda _domain: None, audit)
+        verdict = result["verdicts"][0]
+        self.assertEqual(verdict["self_loop_rounds"], 1)
+        self.assertEqual(verdict["evidence_status"], "incomplete")
+        self.assertEqual(verdict["conclusion"], "undetermined")
+        self.assertEqual(result["summary"]["requests_used"], 2)
+
+    def test_budget_exhaustion_blocks_retry_without_aborting_scan(self):
+        out = self.tmp / "retry-budget"
+        audit = AuditLog(out / "audit.jsonl")
+        budget = Budget(limit=1)
+        result = run(self.brand, [{"domain": "examp1e.com"}], EvidenceStore(out / "evidence"),
+                     out, lambda _domain: None, audit, budget=budget)
+        verdict = result["verdicts"][0]
+        events = [json.loads(line) for line in (out / "audit.jsonl").read_text(
+            encoding="utf-8").splitlines()]
+        self.assertEqual(verdict["self_loop_rounds"], 0)
+        self.assertEqual(verdict["evidence_status"], "incomplete")
+        self.assertEqual(result["summary"]["requests_used"], 1)
+        self.assertIn("budget_blocked", [event["event"] for event in events])
 
 
 if __name__ == "__main__":

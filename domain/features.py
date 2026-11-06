@@ -6,6 +6,8 @@
 
 from __future__ import annotations
 
+import ipaddress
+
 RULE_VERSION = "rules-2026.11.05-a"
 
 MAX_SCORE = 100
@@ -94,6 +96,25 @@ def split_domain(domain: str) -> tuple[str, str]:
 def analyze(candidate: str, official: str, brand_label: str | None = None) -> dict:
     """域名特征分析。返回 raw_value 级事实 + 分项贡献 + screen_score。"""
     brand_label = (brand_label or split_domain(official)[0]).lower()
+    try:
+        ipaddress.ip_address(candidate)
+    except ValueError:
+        pass
+    else:
+        return {
+            "candidate": candidate,
+            "official": official,
+            "brand_label": brand_label,
+            "candidate_label": candidate,
+            "candidate_tld": "",
+            "official_tld": split_domain(official)[1],
+            "breakdown": [],
+            "screen_score_raw": 0,
+            "screen_score": 0,
+            "capped": False,
+            "level": 1,
+            "rule_version": RULE_VERSION,
+        }
     cand_label, cand_tld = split_domain(candidate)
     off_label, off_tld = split_domain(official)
 
