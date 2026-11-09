@@ -310,6 +310,7 @@ class ScanApiTest(unittest.TestCase):
         self.assertIn("@keyframes agent-pulse", styles)
         self.assertIn("-webkit-line-clamp: 2", styles)
         self.assertIn("grid-template-columns: repeat(2, minmax(0, 1fr))", styles)
+        self.assertIn(".agent-live-track li strong { background:", styles)
 
 
 if __name__ == "__main__":

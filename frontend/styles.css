@@ -76,7 +76,7 @@ body.breach .form-progress span { background: var(--alert); }
 .agent-live-track li > i { background: #111a25; border: 1px solid rgba(177, 196, 220, .34); border-radius: 50%; height: 11px; margin-top: 0; position: relative; transition: background .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease; width: 11px; }
 .agent-live-track li > div { min-width: 0; }
 .agent-live-track li strong, .agent-live-track li span { display: block; overflow: hidden; text-overflow: ellipsis; }
-.agent-live-track li strong { color: #8c9bad; font-size: 9px; font-weight: 400; line-height: 1.35; transition: color .3s ease; }
+.agent-live-track li strong { background: rgba(8, 14, 22, .88); box-shadow: -4px 0 rgba(8, 14, 22, .88), 4px 0 rgba(8, 14, 22, .88); color: #8c9bad; font-size: 9px; font-weight: 400; line-height: 1.35; position: relative; transition: color .3s ease; width: fit-content; z-index: 2; }
 .agent-live-track li strong { white-space: nowrap; }
 .agent-live-track li span { -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: #6f7d8c; display: -webkit-box; font-size: 8px; line-height: 1.5; margin-top: 2px; min-height: 24px; text-wrap: pretty; }
 .agent-live-track li.is-active, .agent-live-track li.is-complete { opacity: 1; }
