@@ -68,6 +68,17 @@ class AnalyzeTest(unittest.TestCase):
         self.assertIn("suspicious_affix", names)
         self.assertIn("brand_token_present", names)
 
+    def test_missing_baseline_skips_comparative_signals_and_requests_evidence(self):
+        result = features.analyze("example-download.com")
+        names = {item["name"] for item in result["breakdown"]}
+        self.assertFalse(result["baseline_known"])
+        self.assertEqual(result["level"], 2)
+        self.assertIn("suspicious_affix", names)
+        self.assertNotIn("domain_edit_distance", names)
+        self.assertNotIn("homoglyph_substitution", names)
+        self.assertNotIn("brand_token_present", names)
+        self.assertNotIn("tld_mismatch", names)
+
     def test_tld_mismatch_needs_brand_relation(self):
         # 与品牌无关的 .org 站点不该因为"换了 TLD"就得分
         result = features.analyze("unrelated-news.org", self.official)

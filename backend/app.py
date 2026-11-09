@@ -5,13 +5,15 @@ from __future__ import annotations
 import json
 import ipaddress
 import re
+import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
 from core.audit import AuditLog
-from core.agent import plan_team
+from core.agent import plan_team, test_model_connection, validate_agent_config
 from core.evidence import EvidenceStore
 from core.pipeline import fixture_page_provider, run
 
@@ -21,17 +23,20 @@ DEFAULT_PAGES = ROOT / "fixtures" / "pages"
 DEFAULT_DATA = ROOT / "data" / "scans"
 DOMAIN_RE = re.compile(r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
 MAX_CANDIDATES = 200
+PLANNER_TIMEOUT_SECONDS = 8
 
 
 def friendly_error(error: Exception | str) -> str:
     """Translate validation/provider failures into actions a normal user can take."""
     detail = str(error).lower()
     if "official_domain" in detail:
-        return "请先打开设置，填写有效的官方参考域名。"
+        return "官方参考域名格式不正确；请修正，或在不知道官网时留空。"
     if "candidate" in detail or "candidates" in detail:
         return "这个网址暂时无法识别，请检查网址后重试。"
     if "brand_label" in detail:
         return "品牌名称格式不正确，请修改设置后重试。"
+    if "api key" in detail and ("空格" in detail or "换行" in detail):
+        return "API Key 格式不正确，请移除其中的空格或换行。"
     if any(key in detail for key in ("api_key", "api_base_url", "model", "agent_enabled")):
         return "Agent 设置还不完整，请检查服务地址、模型名称和 API Key。"
     if "https" in detail or "http(s) url" in detail:
@@ -40,6 +45,8 @@ def friendly_error(error: Exception | str) -> str:
         return "模型服务没有接受这组 API Key，请检查密钥是否正确。"
     if "http 429" in detail or "rate limit" in detail:
         return "模型服务目前请求繁忙，请稍等片刻再试。"
+    if "响应上限" in detail or "timed out" in detail or "timeout" in detail:
+        return "模型服务响应超时，请检查网络、服务地址或稍后重试。"
     if "模型服务" in detail or "provider" in detail or "urlopen" in detail:
         return "暂时无法连接模型服务，请检查服务地址和网络后重试。"
     if "json" in detail or "request body" in detail:
@@ -64,12 +71,17 @@ def _domain(value: object, label: str) -> str:
 def validate_scan_request(payload: object) -> tuple[str, str, list[dict]]:
     if not isinstance(payload, dict):
         raise ValueError("Request body must be a JSON object")
-    official = _domain(payload.get("official_domain"), "official_domain")
+    raw_official = payload.get("official_domain", "")
+    if raw_official is None:
+        raw_official = ""
+    if not isinstance(raw_official, str):
+        raise ValueError("official_domain must be a domain string or empty")
+    official = _domain(raw_official, "official_domain") if raw_official.strip() else ""
     brand_label = payload.get("brand_label", "")
     if not isinstance(brand_label, str):
         raise ValueError("brand_label must be a string")
-    brand_label = brand_label.strip().lower() or official.split(".")[0]
-    if len(brand_label) > 63 or not re.fullmatch(r"[a-z0-9-]+", brand_label):
+    brand_label = brand_label.strip().lower() or (official.split(".")[0] if official else "")
+    if brand_label and (len(brand_label) > 63 or not re.fullmatch(r"[a-z0-9-]+", brand_label)):
         raise ValueError("brand_label must contain only letters, digits, and hyphens")
 
     raw_candidates = payload.get("candidates")
@@ -100,36 +112,83 @@ def execute_scan(payload: object, data_root: Path | str = DEFAULT_DATA,
         for key in ("api_key", "api_base_url", "model"):
             if not isinstance(payload.get(key), str) or not payload[key].strip():
                 raise ValueError(f"启用 Agent 时必须填写 {key}")
+        validate_agent_config(payload["api_key"], payload["api_base_url"], payload["model"])
     scan_id = uuid.uuid4().hex
     out_dir = Path(data_root) / scan_id
     out_dir.mkdir(parents=True, exist_ok=False)
     store = EvidenceStore(out_dir / "evidence")
     audit = AuditLog(out_dir / "audit.jsonl")
+    planner_executor = None
+    planner_future = None
+    planner_deadline = None
     if use_agent:
+        baseline_detail = (
+            f"读取官方域名、品牌标识和 {len(candidates)} 个候选网址，建立角色、输入和交接约束"
+            if official else
+            f"未提供官方域名；以 {len(candidates)} 个候选网址建立无基准取证、验证与人工复核约束"
+        )
         if progress:
-            progress({"kind": "agent", "status": "connecting", "label": "Agent 正在规划核验团队"})
-        try:
-            team_plan = plan_team(
-                payload["api_key"], payload["api_base_url"], payload["model"],
-                official, brand_label, [row["domain"] for row in candidates],
-            )
-            agent_result.update(status="active", team_plan=team_plan)
-            audit.log("model_decision", decision_type="team_plan", model=payload["model"],
-                      output=team_plan, fallback=False)
-        except (ValueError, RuntimeError) as exc:
-            agent_result.update(status="fallback", reason=str(exc))
-            audit.log("model_decision", decision_type="team_plan", model=payload["model"],
-                      error=str(exc), fallback=True)
+            progress({"kind": "agent", "agent": "planner",
+                      "status": "connecting", "phase": "intake",
+                      "label": "规划 Agent 正在拆解核验目标",
+                      "detail": baseline_detail})
+        planner_deadline = time.monotonic() + PLANNER_TIMEOUT_SECONDS
+        planner_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="domain-planner")
+        planner_future = planner_executor.submit(
+            plan_team, payload["api_key"], payload["api_base_url"], payload["model"],
+            official, brand_label, [row["domain"] for row in candidates],
+            timeout=PLANNER_TIMEOUT_SECONDS,
+        )
         if progress:
-            progress({"kind": "agent", "status": agent_result["status"],
-                      "label": "Agent 规划完成" if agent_result["status"] == "active"
-                      else "Agent 不可用，切换规则模式"})
+            progress({"kind": "agent", "agent": "planner",
+                      "status": "coordinating", "phase": "dispatch",
+                      "label": "规划 Agent 已发布四路协作任务",
+                      "detail": "模型 team_plan 在后台生成；检索 Agent 立即执行，其余角色按证据交接条件并行准备",
+                      "assignments": {
+                          "retriever": "先行比较候选域名、官方域名与品牌词" if official
+                          else "先行分析候选域名结构，不执行品牌仿冒比对",
+                          "collector": "等待风险档位，准备事实证据与页面样本通道",
+                          "judge": "预装复算规则，等待证据链进入护栏校验",
+                          "reporter": "预建报告骨架，等待结论、分数与审计轨迹",
+                      }})
     result = run(
-        {"brand": brand_label, "brand_label": brand_label, "official_domains": [official]},
+        {"brand": brand_label or candidates[0]["domain"], "brand_label": brand_label,
+         "official_domains": [official] if official else []},
         candidates, store, out_dir, fixture_page_provider(pages_dir), audit,
         decision_mode="degraded", run_mode="offline_fixture",
         progress=progress,
     )
+    if use_agent:
+        if progress and planner_future and not planner_future.done():
+            progress({"kind": "agent", "agent": "planner",
+                      "status": "validating", "phase": "validation",
+                      "label": "规划 Agent 正在收束协作方案",
+                      "detail": "四个规则 Agent 已完成执行；正在校验模型返回的角色集合、任务标识与 JSON 结构"})
+        try:
+            remaining = max(0, planner_deadline - time.monotonic())
+            if remaining == 0 and not planner_future.done():
+                raise FutureTimeout()
+            team_plan = planner_future.result(timeout=remaining)
+            agent_result.update(status="active", team_plan=team_plan)
+            audit.log("model_decision", decision_type="team_plan", model=payload["model"],
+                      output=team_plan, fallback=False)
+        except (ValueError, RuntimeError, FutureTimeout) as exc:
+            if isinstance(exc, FutureTimeout):
+                exc = RuntimeError(f"规划 Agent 超过 {PLANNER_TIMEOUT_SECONDS} 秒响应上限")
+            agent_result.update(status="fallback", reason=str(exc), message=friendly_error(exc))
+            audit.log("model_decision", decision_type="team_plan", model=payload["model"],
+                      error=str(exc), fallback=True)
+        finally:
+            planner_executor.shutdown(wait=False, cancel_futures=True)
+        if progress:
+            progress({"kind": "agent", "agent": "planner",
+                      "status": agent_result["status"],
+                      "phase": "complete" if agent_result["status"] == "active" else "fallback",
+                      "label": "规划 Agent 已提交结构化 team_plan" if agent_result["status"] == "active"
+                      else "规划 Agent 超时或不可用，本地编排继续",
+                      "detail": "模型建议已写入审计；最终风险结论仍由证据护栏决定"
+                      if agent_result["status"] == "active"
+                      else f"{agent_result['message']} 本地规则 Agent 已继续完成核验。"})
     audit_records = [json.loads(line) for line in (out_dir / "audit.jsonl").read_text(
         encoding="utf-8").splitlines() if line]
     return {
@@ -183,7 +242,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path not in ("/api/scans", "/api/scans/stream"):
+        if path not in ("/api/scans", "/api/scans/stream", "/api/agent/test"):
             self._json(404, {"error": "API route not found"})
             return
         try:
@@ -191,6 +250,27 @@ class Handler(SimpleHTTPRequestHandler):
             if length <= 0 or length > 1_000_000:
                 raise ValueError("Request body must be between 1 byte and 1 MB")
             payload = json.loads(self.rfile.read(length))
+            if path == "/api/agent/test":
+                if not isinstance(payload, dict):
+                    raise ValueError("Request body must be a JSON object")
+                for key in ("api_key", "api_base_url", "model"):
+                    if not isinstance(payload.get(key), str) or not payload[key].strip():
+                        raise ValueError(f"启用 Agent 时必须填写 {key}")
+                started = time.monotonic()
+                try:
+                    checked = test_model_connection(
+                        payload["api_key"], payload["api_base_url"], payload["model"],
+                        timeout=10,
+                    )
+                except ValueError as exc:
+                    self._json(400, {"error": friendly_error(exc)})
+                    return
+                except RuntimeError as exc:
+                    self._json(502, {"error": friendly_error(exc)})
+                    return
+                self._json(200, {"ok": True, **checked,
+                                 "latency_ms": round((time.monotonic() - started) * 1000)})
+                return
             if path.endswith("/stream"):
                 validate_scan_request(payload)
                 self.send_response(200)

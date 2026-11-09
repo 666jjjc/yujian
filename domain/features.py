@@ -93,9 +93,11 @@ def split_domain(domain: str) -> tuple[str, str]:
     return parts[0], parts[-1]
 
 
-def analyze(candidate: str, official: str, brand_label: str | None = None) -> dict:
+def analyze(candidate: str, official: str | None = None, brand_label: str | None = None) -> dict:
     """域名特征分析。返回 raw_value 级事实 + 分项贡献 + screen_score。"""
-    brand_label = (brand_label or split_domain(official)[0]).lower()
+    official = (official or "").strip().lower().rstrip(".")
+    baseline_known = bool(official)
+    brand_label = (brand_label or (split_domain(official)[0] if official else "")).lower()
     try:
         ipaddress.ip_address(candidate)
     except ValueError:
@@ -108,19 +110,20 @@ def analyze(candidate: str, official: str, brand_label: str | None = None) -> di
             "candidate_label": candidate,
             "candidate_tld": "",
             "official_tld": split_domain(official)[1],
+            "baseline_known": baseline_known,
             "breakdown": [],
             "screen_score_raw": 0,
             "screen_score": 0,
             "capped": False,
-            "level": 1,
+            "level": 1 if baseline_known else 2,
             "rule_version": RULE_VERSION,
         }
     cand_label, cand_tld = split_domain(candidate)
     off_label, off_tld = split_domain(official)
 
-    distance = levenshtein(cand_label, off_label)
-    hits = homoglyph_hits(cand_label, off_label)
-    same_label = cand_label == off_label
+    distance = levenshtein(cand_label, off_label) if baseline_known else None
+    hits = homoglyph_hits(cand_label, off_label) if baseline_known else []
+    same_label = baseline_known and cand_label == off_label
 
     breakdown: list[dict] = []
 
@@ -128,7 +131,7 @@ def analyze(candidate: str, official: str, brand_label: str | None = None) -> di
         breakdown.append({"name": name, "raw_value": raw, "weight": weight,
                           "weighted": weight, "reason": reason})
 
-    edit_weight = EDIT_WEIGHTS.get(distance, 0)
+    edit_weight = EDIT_WEIGHTS.get(distance, 0) if distance is not None else 0
     if edit_weight:
         add("domain_edit_distance", {"official_label": off_label, "candidate_label": cand_label,
                                      "distance": distance}, edit_weight,
@@ -139,10 +142,10 @@ def analyze(candidate: str, official: str, brand_label: str | None = None) -> di
             f"差异位置命中同形字表：{', '.join(h['official_char'] + '↔' + h['candidate_char'] for h in hits)}")
 
     affix_hits = [a for a in SUSPICIOUS_AFFIXES if a in cand_label]
-    brand_token = brand_label in cand_label and not same_label
+    brand_token = bool(baseline_known and brand_label and brand_label in cand_label and not same_label)
 
     # 换 TLD 只在与品牌存在关联时才算线索：否则任何 .cn/.org 站点都会凭空得 15 分。
-    related = distance <= 3 or brand_token or bool(affix_hits)
+    related = baseline_known and (distance <= 3 or brand_token or bool(affix_hits))
     tld_mismatch = cand_tld != off_tld
     if tld_mismatch and related:
         extra = TLD_HIGH_RISK_EXTRA if cand_tld in HIGH_RISK_TLDS else 0
@@ -169,11 +172,12 @@ def analyze(candidate: str, official: str, brand_label: str | None = None) -> di
         "candidate_label": cand_label,
         "candidate_tld": cand_tld,
         "official_tld": off_tld,
+        "baseline_known": baseline_known,
         "breakdown": breakdown,
         "screen_score_raw": raw_total,
         "screen_score": score,
         "capped": raw_total > MAX_SCORE,
-        "level": level_from_score(score),
+        "level": level_from_score(score) if baseline_known else max(2, level_from_score(score)),
         "rule_version": RULE_VERSION,
     }
 

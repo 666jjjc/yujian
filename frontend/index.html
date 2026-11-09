@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#04060a">
   <title>域鉴 · 下载之前，先验一遍</title>
-  <link rel="stylesheet" href="/styles.css?v=20261106-18">
-  <script src="/app.js?v=20261106-18" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261109-21">
+  <script src="/app.js?v=20261109-21" defer></script>
 </head>
 <body>
   <svg class="noise-def" aria-hidden="true"><filter id="grain-filter"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter></svg>
@@ -37,6 +37,15 @@
           <div class="form-progress" aria-hidden="true"><span id="progress-fill"></span></div>
         </form>
         <div class="form-under"><button id="sample-link" type="button">示例入口 · 可直接核验</button><span id="step-label" role="status" aria-live="polite">离线演示 · 不访问目标网站</span><span id="elapsed-time">0.0s</span></div>
+        <div class="agent-live" id="agent-live" aria-live="polite" aria-hidden="true">
+          <div class="agent-live-heading"><span>AGENT TRACE</span><strong id="agent-live-current">协作团队正在接收任务</strong><small id="agent-live-detail">任务进入有界编排流程</small></div>
+          <ol class="agent-live-track" id="agent-live-track">
+            <li data-live-agent="retriever"><i aria-hidden="true"></i><div><strong>检索 Agent</strong><span>等待域名任务</span></div></li>
+            <li data-live-agent="collector"><i aria-hidden="true"></i><div><strong>取证 Agent</strong><span>等待风险档位</span></div></li>
+            <li data-live-agent="judge"><i aria-hidden="true"></i><div><strong>判定 Agent</strong><span>等待证据链</span></div></li>
+            <li data-live-agent="reporter"><i aria-hidden="true"></i><div><strong>报告 Agent</strong><span>等待复核结论</span></div></li>
+          </ol>
+        </div>
       </div>
       <div class="hero-bottom"><span></span><a href="#problem" aria-label="向下滚动">↓</a><span></span></div>
     </section>
@@ -118,8 +127,8 @@
       <section class="setting-group" aria-labelledby="verification-settings-title">
         <div class="setting-group-heading"><span>01</span><h3 id="verification-settings-title">核验基准</h3></div>
         <div class="setting-grid">
-          <label class="setting-field" for="official-domain">官方参考域名<input id="official-domain" name="official_domain" value="example.com" autocomplete="url" required></label>
-          <label class="setting-field" for="brand-label">品牌名称<input id="brand-label" name="brand_label" value="example" maxlength="63" autocomplete="organization"></label>
+          <label class="setting-field" for="official-domain">官方参考域名 <span>可选</span><input id="official-domain" name="official_domain" placeholder="例如 example.com；不知道可留空" autocomplete="url"><small>填写后可进行品牌仿冒与相似域名比对。</small></label>
+          <label class="setting-field" for="brand-label">品牌名称 <span>可选</span><input id="brand-label" name="brand_label" maxlength="63" placeholder="不知道可留空" autocomplete="organization"><small>未填写官网时，系统不会据此判定品牌仿冒。</small></label>
         </div>
       </section>
       <section class="setting-group" aria-labelledby="model-settings-title">
@@ -130,6 +139,8 @@
           <label class="setting-field" for="api-key">API Key<input id="api-key" name="api_key" type="password" placeholder="输入服务密钥" autocomplete="off"></label>
         </div>
         <label class="agent-setting" for="agent-enabled"><span><strong>启用 Agent 团队规划</strong><small>调用模型生成本次核验 team_plan</small></span><input id="agent-enabled" name="agent_enabled" type="checkbox"></label>
+        <div class="agent-test-row"><button id="test-agent-connection" type="button">测试模型连接</button><span>仅发送一条最小测试消息</span></div>
+        <p id="settings-feedback" class="settings-feedback" role="status" aria-live="polite"></p>
       </section>
       <p class="settings-notice">API Key 保存在本机浏览器且未加密；启用 Agent 后会经本站后端发送至所填模型服务。共享设备请勿填写，远程部署请使用 HTTPS。模型仅规划团队，事实取证与风险结论仍由规则完成。</p>
       <div class="settings-actions"><button id="dismiss-settings" type="button">稍后设置</button><button class="settings-save" type="submit">保存设置</button></div>

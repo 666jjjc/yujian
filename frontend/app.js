@@ -8,11 +8,29 @@ const submitButton = document.querySelector("#submit-scan");
 const submitButtonLabel = submitButton.innerHTML;
 const settingsDialog = document.querySelector("#settings-dialog");
 const settingsForm = document.querySelector("#settings-form");
+const settingsFeedback = document.querySelector("#settings-feedback");
+const testAgentButton = document.querySelector("#test-agent-connection");
 const settingsKey = "domain-review-settings";
 const evidenceRows = document.querySelector("#evidence-rows");
 const evidenceRecords = new Map();
 const tamperedIds = new Set();
 const agentNodes = [...document.querySelectorAll(".agent-node")];
+const agentLive = document.querySelector("#agent-live");
+const agentLiveCurrent = document.querySelector("#agent-live-current");
+const agentLiveDetail = document.querySelector("#agent-live-detail");
+const agentLiveTrack = document.querySelector("#agent-live-track");
+const liveAgentItems = [...document.querySelectorAll("[data-live-agent]")];
+const liveAgentOrder = ["retriever", "collector", "judge", "reporter"];
+const liveAgentDefaults = {
+  retriever: "等待域名任务", collector: "等待风险档位",
+  judge: "等待证据链", reporter: "等待复核结论",
+};
+const liveAgentDetails = {
+  retriever: "比较候选域名、官方域名与品牌词，计算相似度和风险档位",
+  collector: "保存域名事实，按风险阈值读取页面样本并生成 SHA-256 指纹",
+  judge: "独立复算风险信号，检查证据引用、完整性与护栏条件",
+  reporter: "汇总分数、证据状态、审计事件和最终核验结论",
+};
 const starColors = [[236, 242, 249], [203, 221, 248], [240, 224, 200], [212, 224, 236]];
 const constellationShape = [[.10, .74], [.12, .44], [.30, .32], [.40, .56], [.55, .62], [.70, .50], [.82, .34], [.93, .18]];
 const constellationEdges = [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6], [6, 7]];
@@ -278,6 +296,72 @@ function escapeHtml(value) {
 
 function wait(ms) { return new Promise((resolve) => window.setTimeout(resolve, ms)); }
 
+function resetLiveAgentActivity(show = false) {
+  agentLive.classList.remove("is-visible", "is-error");
+  agentLive.setAttribute("aria-hidden", show ? "false" : "true");
+  agentLiveCurrent.textContent = "协作团队正在接收任务";
+  agentLiveDetail.textContent = "任务进入有界编排流程";
+  agentLiveTrack.style.setProperty("--agent-progress", "0%");
+  liveAgentItems.forEach((item) => {
+    item.classList.remove("is-active", "is-complete", "is-preparing", "is-refreshing");
+    item.removeAttribute("aria-current");
+    item.querySelector("span").textContent = liveAgentDefaults[item.dataset.liveAgent];
+  });
+  if (show) requestAnimationFrame(() => agentLive.classList.add("is-visible"));
+}
+
+async function updateLiveAgentActivity(event) {
+  agentLive.classList.add("is-visible");
+  agentLive.setAttribute("aria-hidden", "false");
+  agentLiveCurrent.textContent = event.label;
+  agentLiveDetail.textContent = event.detail || liveAgentDetails[event.agent] || "状态已写入本次运行轨迹";
+  if (event.kind === "agent" || event.agent === "planner") {
+    if (event.assignments) {
+      liveAgentItems.forEach((item) => {
+        const assignment = event.assignments[item.dataset.liveAgent];
+        if (!assignment) return;
+        item.classList.add("is-preparing");
+        item.querySelector("span").textContent = assignment;
+      });
+    }
+    await wait(reducedMotion ? 0 : 160);
+    return;
+  }
+  const activeIndex = liveAgentOrder.indexOf(event.agent);
+  if (activeIndex < 0) return;
+  const finished = event.step === 7;
+  const progress = finished ? 75 : activeIndex * 25;
+  agentLiveTrack.style.setProperty("--agent-progress", `${progress}%`);
+  liveAgentItems.forEach((item, index) => {
+    const active = index === activeIndex && !finished;
+    item.classList.remove("is-preparing");
+    item.classList.toggle("is-active", active);
+    item.classList.toggle("is-complete", finished || index < activeIndex);
+    if (active) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
+  });
+  const activeItem = liveAgentItems[activeIndex];
+  const task = activeItem.querySelector("span");
+  task.textContent = event.label;
+  activeItem.classList.remove("is-refreshing");
+  void activeItem.offsetWidth;
+  activeItem.classList.add("is-refreshing");
+  await wait(reducedMotion ? 0 : 310);
+}
+
+function failLiveAgentActivity(message) {
+  agentLive.classList.add("is-visible", "is-error");
+  agentLive.setAttribute("aria-hidden", "false");
+  agentLiveCurrent.textContent = message;
+  agentLiveDetail.textContent = "当前步骤已停止，已保留此前完成的 Agent 轨迹";
+  liveAgentItems.forEach((item) => item.classList.remove("is-active"));
+}
+
+function hideLiveAgentActivity() {
+  agentLive.classList.remove("is-visible");
+  agentLive.setAttribute("aria-hidden", "true");
+}
+
 function setText(selector, value) {
   const element = document.querySelector(selector);
   if (!element) throw new Error(`页面缺少必要元素：${selector}。请刷新后重试。`);
@@ -287,6 +371,11 @@ function setText(selector, value) {
 function loadSettings() {
   try {
     const saved = JSON.parse(localStorage.getItem(settingsKey) || "{}");
+    if (saved.official_domain === "example.com" && saved.brand_label === "example") {
+      saved.official_domain = "";
+      saved.brand_label = "";
+      localStorage.setItem(settingsKey, JSON.stringify(saved));
+    }
     if (saved.official_domain) document.querySelector("#official-domain").value = saved.official_domain;
     if (saved.brand_label) document.querySelector("#brand-label").value = saved.brand_label;
     if (saved.api_key) document.querySelector("#api-key").value = saved.api_key;
@@ -298,16 +387,78 @@ function loadSettings() {
   }
 }
 
-function saveSettings() {
-  const settings = {
+function readSettingsForm() {
+  return {
     official_domain: document.querySelector("#official-domain").value.trim(),
     brand_label: document.querySelector("#brand-label").value.trim(),
-    api_key: document.querySelector("#api-key").value,
+    api_key: document.querySelector("#api-key").value.trim(),
     api_base_url: document.querySelector("#api-base-url").value.trim(),
     model: document.querySelector("#model-name").value.trim(),
     agent_enabled: document.querySelector("#agent-enabled").checked,
   };
+}
+
+function showSettingsFeedback(message, state = "") {
+  settingsFeedback.textContent = message;
+  settingsFeedback.dataset.state = state;
+}
+
+function validateAgentSettings(settings) {
+  if (!settings.agent_enabled) return null;
+  if (!settings.api_key) return { field: "#api-key", message: "启用 Agent 后必须填写 API Key。" };
+  if (/s/.test(settings.api_key)) return { field: "#api-key", message: "API Key 中不能包含空格或换行。" };
+  if (!settings.model) return { field: "#model-name", message: "请填写模型名称，例如服务商提供的模型 ID。" };
+  let endpoint;
+  try { endpoint = new URL(settings.api_base_url); }
+  catch { return { field: "#api-base-url", message: "API 地址格式不正确，请填写完整的 http(s) 地址。" }; }
+  const local = ["localhost", "127.0.0.1", "::1"].includes(endpoint.hostname);
+  if (!local && endpoint.protocol !== "https:") {
+    return { field: "#api-base-url", message: "远程模型服务必须使用 HTTPS 地址。" };
+  }
+  if (local && !["http:", "https:"].includes(endpoint.protocol)) {
+    return { field: "#api-base-url", message: "本机模型服务地址必须以 http:// 或 https:// 开头。" };
+  }
+  return null;
+}
+
+function saveSettings(settings = readSettingsForm()) {
   localStorage.setItem(settingsKey, JSON.stringify(settings));
+  return settings;
+}
+
+async function testAgentConnection() {
+  const settings = readSettingsForm();
+  const error = validateAgentSettings({ ...settings, agent_enabled: true });
+  if (error) {
+    showSettingsFeedback(error.message, "error");
+    document.querySelector(error.field).focus();
+    return;
+  }
+  testAgentButton.disabled = true;
+  testAgentButton.textContent = "正在测试…";
+  showSettingsFeedback("正在等待模型回应，最长 10 秒…");
+  try {
+    const response = await fetch("/api/agent/test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        api_key: settings.api_key,
+        api_base_url: settings.api_base_url,
+        model: settings.model,
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "模型连接测试失败。");
+    showSettingsFeedback("模型已回应 · " + result.latency_ms + " ms · " + result.model, "success");
+  } catch (error) {
+    const message = error instanceof TypeError
+      ? "无法连接核验服务，请确认本地服务已启动。"
+      : error.message || "模型连接测试失败。";
+    showSettingsFeedback(message, "error");
+  } finally {
+    testAgentButton.disabled = false;
+    testAgentButton.textContent = "测试模型连接";
+  }
 }
 
 async function streamScan(payload, onProgress) {
@@ -332,10 +483,10 @@ async function streamScan(payload, onProgress) {
       if (event.error) throw new Error(event.error);
       if (event.done) return event.result;
       if (event.kind === "agent") {
-        onProgress(event);
+        await onProgress(event);
         continue;
       }
-      onProgress(event);
+      await onProgress(event);
     }
     if (done) break;
   }
@@ -352,8 +503,9 @@ function renderEvidence(records) {
   button.textContent = tamperTarget ? `篡改 ${tamperTarget.id}` : "篡改证据";
   button.disabled = !tamperTarget;
   document.querySelector("#verify-chain").disabled = records.length === 0;
+  const baseline = resultData?.summary?.baseline_known ? "已使用官方基准" : "未建立官方基准";
   document.querySelector("#evidence-context").textContent = records.length
-    ? `本次核验 · ${records.length} 条证据`
+    ? `${baseline} · ${records.length} 条证据`
     : "本次核验 · 暂无证据对象";
   evidenceRows.innerHTML = records.length ? records.map((record) => evidenceRow(record)).join("")
     : '<tr class="empty-row"><td colspan="5">本次没有生成可引用的证据对象。</td></tr>';
@@ -431,9 +583,10 @@ function showResult(result) {
   const memberNames = { retriever: "检索", collector: "取证", judge: "判定", reporter: "报告" };
   const members = new Set(result.agent?.status === "active"
     ? result.agent.team_plan.members : Object.keys(memberNames));
+  const fallbackMessage = result.agent?.message || "模型规划未完成";
   document.querySelector("#team-status").textContent = result.agent?.status === "active"
     ? `模型建议 ${[...members].map((member) => memberNames[member]).join(" / ")} · 四类规则角色全量执行`
-    : result.agent?.status === "fallback" ? "模型规划不可用 · 规则团队执行" : "本地规则团队执行 · 模型规划未启用";
+    : result.agent?.status === "fallback" ? fallbackMessage + " · 规则团队执行" : "本地规则团队执行 · 模型规划未启用";
   document.querySelectorAll(".agent-profile").forEach((profile) => {
     profile.classList.add("is-selected");
   });
@@ -446,7 +599,7 @@ function showResult(result) {
       : "证据不足 · 未触发重试（取证档位或预算限制）";
   document.querySelector("#rail-caption").textContent = result.agent?.status === "active"
     ? `模型建议 ${result.agent.team_plan.members.map((member) => memberNames[member]).join(" / ")} · 四类规则角色均已执行`
-    : result.agent?.status === "fallback" ? "模型规划不可用 · 本地规则团队完成核验" : "本地规则团队完成核验";
+    : result.agent?.status === "fallback" ? fallbackMessage + " · 本地规则团队完成核验" : "本地规则团队完成核验";
 }
 
 function renderAudit(events) {
@@ -485,9 +638,12 @@ async function submitScan() {
   targetInput.setCustomValidity("");
   const officialDomain = document.querySelector("#official-domain").value.trim();
   const brandLabel = document.querySelector("#brand-label").value.trim();
-  if (!officialDomain) {
+  const savedSettings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
+  const settingsError = validateAgentSettings(savedSettings);
+  if (settingsError) {
+    showSettingsFeedback(settingsError.message, "error");
     settingsDialog.showModal();
-    document.querySelector("#official-domain").focus();
+    document.querySelector(settingsError.field).focus();
     return;
   }
   submitButton.disabled = true;
@@ -498,6 +654,7 @@ async function submitScan() {
   breachTarget = 0;
   lit = 0; litTarget = 0;
   exposureTarget = .36;
+  resetLiveAgentActivity(true);
   document.querySelector("#progress-fill").style.width = "0%";
   document.querySelector("#elapsed-time").textContent = "0.0s";
   document.querySelector("#veil").classList.remove("is-visible");
@@ -508,7 +665,6 @@ async function submitScan() {
   }, 100);
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   try {
-    const savedSettings = JSON.parse(localStorage.getItem(settingsKey) || "{}");
     const result = await streamScan({
       official_domain: officialDomain,
       brand_label: brandLabel,
@@ -519,10 +675,11 @@ async function submitScan() {
         api_base_url: savedSettings.api_base_url,
         model: savedSettings.model,
       } : {}),
-    }, (event) => {
+    }, async (event) => {
       if (event.kind === "agent") {
         setText("#step-label", event.label);
         document.querySelector("#team-status").textContent = event.label;
+        await updateLiveAgentActivity(event);
         return;
       }
       const step = Math.min(8, event.step + 1);
@@ -532,6 +689,7 @@ async function submitScan() {
       litTarget = step;
       exposureTarget = .36 + step / 8 * .55;
       agentNodes.forEach((node, index) => node.classList.toggle("is-lit", index < step));
+      await updateLiveAgentActivity(event);
     });
     showResult(result);
     document.querySelector("#step-label").dataset.error = "false";
@@ -548,6 +706,7 @@ async function submitScan() {
     await verifyEvidence(false);
     await wait(reducedMotion ? 0 : 520);
     openVerdictOverlay(result);
+    hideLiveAgentActivity();
   } catch (error) {
     clearInterval(scanTimer);
     scanMode = false;
@@ -557,6 +716,7 @@ async function submitScan() {
     setText("#step-label", message);
     document.querySelector("#step-label").dataset.error = "true";
     document.querySelector("#progress-fill").style.width = "0%";
+    failLiveAgentActivity(message);
   } finally {
     submitButton.disabled = false;
     submitButton.innerHTML = submitButtonLabel;
@@ -573,9 +733,10 @@ function openVerdictOverlay(result) {
   document.querySelector("#overlay-title").textContent = risky
     ? "发现需复核的风险信号。"
     : verdict.conclusion === "undetermined" ? "证据不足，暂不能判断。" : "未发现明确风险信号。";
+  const baselineNote = verdict.baseline_known ? "" : "未建立官方基准，仅完成独立风险分析；";
   document.querySelector("#overlay-summary").textContent = risky
     ? `${verdict.target} · ${signals} 条风险信号，需人工复核。`
-    : verdict.conclusion === "undetermined" ? `${verdict.target} · 仍建议人工复核域名与页面来源。`
+    : verdict.conclusion === "undetermined" ? `${verdict.target} · ${baselineNote}仍建议人工复核域名与页面来源。`
       : `${verdict.target} · 初筛未达到深度取证门槛，仍建议核对文件名与域名。`;
   document.querySelector("#overlay-evidence-count").textContent = result.evidence.length;
   const verified = [...evidenceRecords.values()].filter((record) => record.clientStatus === "一致").length;
@@ -599,6 +760,7 @@ function resetScan() {
   scanMode = false;
   exposureTarget = .36;
   litTarget = 1;
+  resetLiveAgentActivity(false);
   document.querySelector("#progress-fill").style.width = "0%";
   document.querySelector("#step-label").textContent = "离线演示 · 不访问目标网站";
   document.querySelector("#elapsed-time").textContent = "0.0s";
@@ -627,12 +789,33 @@ settingsDialog.addEventListener("close", () => {
 });
 settingsForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  saveSettings();
+  const settings = readSettingsForm();
+  const error = validateAgentSettings(settings);
+  if (error) {
+    showSettingsFeedback(error.message, "error");
+    document.querySelector(error.field).focus();
+    return;
+  }
+  saveSettings(settings);
+  if (settings.api_key && !settings.agent_enabled) {
+    showSettingsFeedback("API Key 已保存，但 Agent 开关未开启，核验时不会调用模型。", "warning");
+    setText("#step-label", "API Key 已保存 · Agent 尚未启用");
+    return;
+  }
+  showSettingsFeedback(settings.agent_enabled
+    ? "配置已保存，下一次核验会调用规划 Agent。"
+    : "设置已保存，本次使用本地规则 Agent。", "success");
+  setText("#step-label", settings.agent_enabled ? "Agent 配置已保存" : "设置已保存");
   settingsDialog.close();
   targetInput.focus();
 });
+settingsForm.addEventListener("input", () => showSettingsFeedback(""));
+testAgentButton.addEventListener("click", testAgentConnection);
 targetInput.addEventListener("input", () => targetInput.setCustomValidity(""));
 document.querySelector("#sample-link").addEventListener("click", () => {
+  document.querySelector("#official-domain").value = "example.com";
+  document.querySelector("#brand-label").value = "example";
+  saveSettings();
   targetInput.value = "https://example-download.com/";
   scanForm.requestSubmit();
 });

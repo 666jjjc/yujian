@@ -110,6 +110,7 @@ def build_chain(target: str, official: str, analysis: dict, facts_ref: str,
     return {
         "target": target,
         "official": official,
+        "baseline_known": bool(official),
         "run_mode": run_mode,
         "rule_version": features.RULE_VERSION,
         "evidence_status": "incomplete",
@@ -130,8 +131,10 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     budget = budget or Budget()
-    official = brand["official_domains"][0]
-    brand_label = brand.get("brand_label") or features.split_domain(official)[0]
+    official_domains = brand.get("official_domains") or []
+    official = official_domains[0] if official_domains else ""
+    baseline_known = bool(official)
+    brand_label = brand.get("brand_label") or (features.split_domain(official)[0] if official else "")
 
     scored: list[dict] = []
     verdicts: list[dict] = []
@@ -140,15 +143,18 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
         target = row["domain"]
         started = time.perf_counter()
 
-        def report(step: int, label: str) -> None:
+        def report(step: int, label: str, agent: str) -> None:
             if progress:
-                progress({"step": step, "label": label, "target": target})
+                progress({"step": step, "label": label, "target": target,
+                          "agent": agent})
 
-        report(0, "规划核验维度")
+        report(0, "拆解域名并规划核验维度" if baseline_known
+               else "未提供官方基准，启动独立风险分析", "retriever")
 
         analysis = features.analyze(target, official, brand_label)
         audit.log("tool_call", tool="domain_features",
-                  args={"candidate": target, "official": official},
+                  args={"candidate": target, "official": official,
+                        "baseline_known": baseline_known},
                   result={"screen_score": analysis["screen_score"], "level": analysis["level"]},
                   duration_ms=round((time.perf_counter() - started) * 1000, 2))
         audit.log("agent_handoff", agent="retriever", status="complete",
@@ -162,7 +168,8 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
             "level": analysis["level"],
             "signal_count": len(analysis["breakdown"]),
         })
-        report(1, "完成域名特征分析")
+        report(1, "完成域名特征分析与风险分档" if baseline_known
+               else "完成独立域名特征分析，进入审慎取证", "retriever")
 
         facts_ref = store.add_facts(
             {"official": official, "candidate": target, "brand_label": brand_label},
@@ -172,22 +179,22 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
         page_ref = None
         depth = 1
         retry_count = 0
-        report(2, "建立域名事实证据")
+        report(2, "建立域名事实证据与指纹", "collector")
 
         if analysis["level"] >= 2:
             for attempt in range(2):
                 if budget.used >= budget.limit:
                     audit.log("budget_blocked", target=target, limit=budget.limit,
                               reason="页面取证预算已用尽")
-                    report(3, "请求预算已用尽，保留不完整证据")
+                    report(3, "请求预算已用尽，保留不完整证据", "collector")
                     break
                 if attempt:
                     retry_count = attempt
-                    report(3, "验证反馈：页面取证重试 1/1")
+                    report(3, "验证反馈：页面取证重试 1/1", "collector")
                     audit.log("feedback_retry", target=target, loop=attempt,
                               reason="页面样本暂不可用", action="retry_page_evidence")
                 else:
-                    report(3, "读取离线页面样本")
+                    report(3, "读取离线页面样本并冻结原文", "collector")
                 budget.spend()
                 fetch_started = time.perf_counter()
                 try:
@@ -209,7 +216,7 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
                 page_ref = store.add_text(page_text, source_url=f"https://{target}/",
                                           note="page_text")["id"]
         else:
-            report(3, "当前风险档位无需页面取证")
+            report(3, "风险档位较低，跳过页面取证", "collector")
 
         audit.log("agent_handoff", agent="collector", status="complete",
                   input={"candidate": target, "depth": depth},
@@ -218,7 +225,7 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
 
         chain = build_chain(target, official, analysis, facts_ref, page_text, page_ref,
                             depth, decision_mode, run_mode)
-        report(4, "整理风险线索")
+        report(4, "复算风险线索与证据引用", "judge")
 
         audit.log("score_calc", target=target, rule_version=features.RULE_VERSION,
                   screen_score=analysis["screen_score"],
@@ -229,7 +236,7 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
         verify_stats = verify_chain(chain, store, depth=depth,
                                     fetch_failed=(analysis["level"] >= 2 and page_text is None))
         chain["self_loop_rounds"] = retry_count
-        report(5, "校验线索与证据引用")
+        report(5, "完成证据一致性与护栏校验", "judge")
         audit.log("verify_result", target=target,
                   evidence_status=chain["evidence_status"],
                   verified_score=verify_stats["verified_score"],
@@ -241,7 +248,7 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
 
         finalize(chain, depth)
         check(chain, depth, budget.used, analysis["screen_score"])
-        report(6, "生成审慎结论")
+        report(6, "汇总结论、分数与审计轨迹", "reporter")
 
         audit.log("verdict", target=target, conclusion=chain["conclusion"],
                   heuristic_score=chain["heuristic_score"],
@@ -251,12 +258,13 @@ def run(brand: dict, candidates: list[dict], store: EvidenceStore, out_dir: Path
                   output={"conclusion": chain["conclusion"],
                           "evidence_status": chain["evidence_status"]})
         verdicts.append(chain)
-        report(7, "核验报告已生成")
+        report(7, "核验报告已生成并完成交接", "reporter")
 
     store.save()
     summary = {
         "brand": brand.get("brand"),
         "official": official,
+        "baseline_known": baseline_known,
         "run_mode": run_mode,
         "decision_mode": decision_mode,
         "rule_version": features.RULE_VERSION,

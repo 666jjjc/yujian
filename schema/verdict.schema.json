@@ -8,6 +8,7 @@
   "required": [
     "target",
     "official",
+    "baseline_known",
     "run_mode",
     "rule_version",
     "evidence_status",
@@ -21,7 +22,8 @@
   ],
   "properties": {
     "target": { "type": "string", "minLength": 3 },
-    "official": { "type": "string", "minLength": 3 },
+    "official": { "type": "string" },
+    "baseline_known": { "type": "boolean" },
     "run_mode": { "enum": ["live", "offline_fixture"] },
     "rule_version": { "type": "string", "minLength": 1 },
     "evidence_status": { "enum": ["complete", "incomplete", "conflicting"] },
