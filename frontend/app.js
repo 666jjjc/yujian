@@ -406,7 +406,7 @@ function showSettingsFeedback(message, state = "") {
 function validateAgentSettings(settings) {
   if (!settings.agent_enabled) return null;
   if (!settings.api_key) return { field: "#api-key", message: "启用 Agent 后必须填写 API Key。" };
-  if (/s/.test(settings.api_key)) return { field: "#api-key", message: "API Key 中不能包含空格或换行。" };
+  if (/\s/.test(settings.api_key)) return { field: "#api-key", message: "API Key 中不能包含空格或换行。" };
   if (!settings.model) return { field: "#model-name", message: "请填写模型名称，例如服务商提供的模型 ID。" };
   let endpoint;
   try { endpoint = new URL(settings.api_base_url); }
