@@ -403,6 +403,11 @@ function showSettingsFeedback(message, state = "") {
   settingsFeedback.dataset.state = state;
 }
 
+function agentEndpointHost(settings) {
+  try { return new URL(settings.api_base_url).host; }
+  catch { return "未知服务地址"; }
+}
+
 function validateAgentSettings(settings) {
   if (!settings.agent_enabled) return null;
   if (!settings.api_key) return { field: "#api-key", message: "启用 Agent 后必须填写 API Key。" };
@@ -434,9 +439,10 @@ async function testAgentConnection() {
     document.querySelector(error.field).focus();
     return;
   }
+  const endpointHost = agentEndpointHost(settings);
   testAgentButton.disabled = true;
   testAgentButton.textContent = "正在测试…";
-  showSettingsFeedback("正在等待模型回应，首次连接最长可能需要 30 秒…");
+  showSettingsFeedback("正在连接 " + endpointHost + "，首次回应最长可能需要 30 秒…");
   try {
     const response = await fetch("/api/agent/test", {
       method: "POST",
@@ -449,12 +455,12 @@ async function testAgentConnection() {
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "模型连接测试失败。");
-    showSettingsFeedback("模型已回应 · " + result.latency_ms + " ms · " + result.model, "success");
+    showSettingsFeedback(endpointHost + " 已回应 · " + result.latency_ms + " ms · " + result.model, "success");
   } catch (error) {
     const message = error instanceof TypeError
       ? "无法连接核验服务，请确认本地服务已启动。"
       : error.message || "模型连接测试失败。";
-    showSettingsFeedback(message, "error");
+    showSettingsFeedback(endpointHost + " · " + message, "error");
   } finally {
     testAgentButton.disabled = false;
     testAgentButton.textContent = "测试模型连接";

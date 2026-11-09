@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#04060a">
   <title>域鉴 · 下载之前，先验一遍</title>
-  <link rel="stylesheet" href="/styles.css?v=20261109-22">
-  <script src="/app.js?v=20261109-22" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261109-23">
+  <script src="/app.js?v=20261109-23" defer></script>
 </head>
 <body>
   <svg class="noise-def" aria-hidden="true"><filter id="grain-filter"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter></svg>
@@ -133,7 +133,7 @@
       </section>
       <section class="setting-group" aria-labelledby="model-settings-title">
         <div class="setting-group-heading"><span>02</span><h3 id="model-settings-title">模型服务</h3></div>
-        <label class="setting-field" for="api-base-url">API 地址<input id="api-base-url" name="api_base_url" type="url" value="https://api.openai.com/v1" placeholder="https://api.example.com/v1" autocomplete="url"></label>
+        <label class="setting-field" for="api-base-url">API 地址<input id="api-base-url" name="api_base_url" type="url" placeholder="服务商提供的地址，例如 https://api.example.com/v1" autocomplete="url"><small>必须填写 API Key 所属服务商提供的兼容地址；Key 本身无法识别服务商。</small></label>
         <div class="setting-grid">
           <label class="setting-field" for="model-name">模型名称<input id="model-name" name="model" placeholder="例如 gpt-4o-mini" autocomplete="off"></label>
           <label class="setting-field" for="api-key">API Key<input id="api-key" name="api_key" type="password" placeholder="输入服务密钥" autocomplete="off"></label>

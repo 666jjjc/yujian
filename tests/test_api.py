@@ -246,6 +246,8 @@ class ScanApiTest(unittest.TestCase):
         self.assertIn('id="model-name"', markup)
         self.assertIn('id="settings-feedback"', markup)
         self.assertIn('id="test-agent-connection"', markup)
+        self.assertNotIn('value="https://api.openai.com/v1"', markup)
+        self.assertIn("Key 本身无法识别服务商", markup)
         official_field = markup.split('id="official-domain"', 1)[1].split(">", 1)[0]
         self.assertNotIn("required", official_field)
         self.assertIn("不知道可留空", markup)
@@ -270,6 +272,7 @@ class ScanApiTest(unittest.TestCase):
         self.assertIn("validateAgentSettings", script)
         self.assertIn("Agent 开关未开启", script)
         self.assertIn('/api/agent/test', script)
+        self.assertIn("agentEndpointHost", script)
         for role in ("retriever", "collector", "judge", "reporter"):
             self.assertIn(role, markup)
         self.assertIn("agent_handoff", script)
