@@ -45,6 +45,10 @@ def friendly_error(error: Exception | str) -> str:
         return "模型服务没有接受这组 API Key，请检查密钥是否正确。"
     if "http 429" in detail or "rate limit" in detail:
         return "模型服务目前请求繁忙，请稍等片刻再试。"
+    if "http 400" in detail or "http 404" in detail:
+        return "模型服务不接受这个模型名称或请求，请核对模型 ID 后重试。"
+    if "http 5" in detail:
+        return "模型服务暂时不可用，请稍后重试。"
     if "响应上限" in detail or "timed out" in detail or "timeout" in detail:
         return "模型服务响应超时，请检查网络、服务地址或稍后重试。"
     if "模型服务" in detail or "provider" in detail or "urlopen" in detail:

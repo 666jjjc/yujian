@@ -54,6 +54,10 @@ class ScanApiTest(unittest.TestCase):
         self.assertIn("官方参考域名", friendly_error("official_domain is required"))
         self.assertIn("API Key", friendly_error("missing api_key"))
         self.assertIn("移除", friendly_error("API Key 不能包含空格或换行"))
+        self.assertIn("模型 ID", friendly_error("模型服务返回 HTTP 400"))
+        self.assertIn("模型 ID", friendly_error("模型服务返回 HTTP 404"))
+        self.assertIn("稍后", friendly_error("模型服务返回 HTTP 503"))
+        self.assertNotIn("网络", friendly_error("模型服务返回 HTTP 400"))
         self.assertNotIn("Traceback", friendly_error("Traceback at internal.module:42"))
 
     def test_execute_scan_returns_auditable_offline_results_and_isolates_runs(self):
