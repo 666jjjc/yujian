@@ -72,6 +72,9 @@ class ScanApiTest(unittest.TestCase):
         self.assertTrue(first["evidence"])
         self.assertIn("verify_result", {event["event"] for event in first["audit"]})
         self.assertTrue((self.tmp / "runs" / first["scan_id"] / "verdicts.json").exists())
+        self.assertTrue((self.tmp / "runs" / first["scan_id"] / "report.json").exists())
+        self.assertEqual(len(first["assessment"]), 6)
+        self.assertEqual(first["report_url"], f"/report.html?scan={first['scan_id']}")
 
     def test_execute_scan_without_official_uses_cautious_independent_analysis(self):
         result = execute_scan({"candidates": ["example-download.com"]}, self.tmp / "runs")
@@ -196,6 +199,13 @@ class ScanApiTest(unittest.TestCase):
         self.assertEqual(response.status, 200)
         self.assertEqual(result["summary"]["candidates"], 1)
 
+        conn.request("GET", f"/api/reports/{result['scan_id']}")
+        report_response = conn.getresponse()
+        report = json.loads(report_response.read())
+        self.assertEqual(report_response.status, 200)
+        self.assertEqual(report["report_id"], result["scan_id"])
+        self.assertEqual(len(report["assessment"]), 6)
+
         conn.request("POST", "/api/scans/stream", body, {"Content-Type": "application/json"})
         stream = conn.getresponse()
         content = stream.read().decode("utf-8")
@@ -258,6 +268,8 @@ class ScanApiTest(unittest.TestCase):
         self.assertEqual(markup.count('class="hero-subtitle"'), 1)
         self.assertIn("一个帮你鉴别网站的网站", markup)
         self.assertIn('id="overlay-kicker"', markup)
+        self.assertIn('id="overlay-assessment"', markup)
+        self.assertIn('id="open-full-report"', markup)
         self.assertIn('aria-labelledby="verification-settings-title"', markup)
         self.assertIn('aria-labelledby="model-settings-title"', markup)
         markup_ids = set(re.findall(r'\bid="([^"]+)"', markup))
@@ -273,6 +285,13 @@ class ScanApiTest(unittest.TestCase):
         self.assertIn("Agent 开关未开启", script)
         self.assertIn('/api/agent/test', script)
         self.assertIn("agentEndpointHost", script)
+        self.assertIn("result.report_url", script)
+        report_markup = (root / "report.html").read_text(encoding="utf-8")
+        report_script = (root / "report.js").read_text(encoding="utf-8")
+        self.assertIn('id="report-assessment"', report_markup)
+        self.assertIn('id="report-evidence"', report_markup)
+        self.assertIn('id="report-audit"', report_markup)
+        self.assertIn("/api/reports/", report_script)
         for role in ("retriever", "collector", "judge", "reporter"):
             self.assertIn(role, markup)
         self.assertIn("agent_handoff", script)

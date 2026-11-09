@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d14">
+  <title>域鉴 · 专业核验报告</title>
+  <link rel="stylesheet" href="/report.css?v=20261109-1">
+  <script src="/report.js?v=20261109-1" defer></script>
+</head>
+<body>
+  <header class="report-nav"><a href="/">域鉴</a><span>专业核验报告</span><a href="/">返回核验入口</a></header>
+  <main>
+    <div id="report-loading" class="report-state">正在读取报告…</div>
+    <div id="report-error" class="report-state is-error" hidden></div>
+    <article id="report-content" hidden>
+      <section class="report-hero">
+        <p class="eyebrow">DOMAIN REVIEW · PROFESSIONAL REPORT</p>
+        <div class="hero-grid"><div><h1 id="report-target"></h1><p id="report-summary"></p></div><div class="overall"><span>综合结论</span><strong id="report-overall"></strong><small id="report-generated"></small></div></div>
+        <div id="report-metrics" class="report-metrics"></div>
+      </section>
+
+      <section class="report-section"><div class="section-heading"><span>01</span><div><h2>多维核验结论</h2><p>从功能、诱导、身份、内容、证据和协作六个方面汇总结论。</p></div></div><div id="report-assessment" class="assessment-list"></div></section>
+
+      <section class="report-section recommendations-section"><div class="section-heading"><span>02</span><div><h2>处置建议</h2><p>根据当前结论生成的优先行动，不替代人工复核。</p></div></div><ol id="report-recommendations"></ol></section>
+
+      <section class="report-section"><div class="section-heading"><span>03</span><div><h2>风险信号与验证</h2><p>仅展示有证据引用的规则信号及独立复算结果。</p></div></div><div class="table-wrap"><table><thead><tr><th>信号</th><th>权重</th><th>验证</th><th>判据</th><th>证据</th></tr></thead><tbody id="report-signals"></tbody></table></div></section>
+
+      <section class="report-section"><div class="section-heading"><span>04</span><div><h2>证据清单</h2><p>每条证据保留来源、获取时间与 SHA-256 指纹。</p></div></div><div id="report-evidence" class="evidence-list"></div></section>
+
+      <section class="report-section"><div class="section-heading"><span>05</span><div><h2>Agent 协作与审计</h2><p id="report-agent-summary"></p></div></div><ol id="report-audit" class="audit-list"></ol></section>
+
+      <section class="report-section methodology"><div class="section-heading"><span>06</span><div><h2>方法与边界</h2><p>报告区分初筛分、证据验证分和最终结论，模型不能绕过证据护栏。</p></div></div><div id="report-method" class="method-grid"></div><p id="report-disclaimer" class="report-disclaimer"></p></section>
+    </article>
+  </main>
+</body>
+</html>

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#04060a">
   <title>域鉴 · 下载之前，先验一遍</title>
-  <link rel="stylesheet" href="/styles.css?v=20261109-24">
-  <script src="/app.js?v=20261109-24" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=20261109-25">
+  <script src="/app.js?v=20261109-25" defer></script>
 </head>
 <body>
   <svg class="noise-def" aria-hidden="true"><filter id="grain-filter"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter></svg>
@@ -118,7 +118,8 @@
     <div class="verdict-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
       <p id="overlay-kicker" class="overlay-kicker">SCAN REVIEW · RISK SIGNALS</p><h2 id="overlay-title">发现需复核的风险信号。</h2><p id="overlay-summary" class="overlay-summary"></p>
       <div class="overlay-stats"><div><strong id="overlay-evidence-count">0</strong><span>条证据</span></div><div><strong id="overlay-verified-count">0/0</strong><span>指纹一致</span></div><div><strong id="overlay-rounds">0</strong><span>循环轮次</span></div></div>
-      <div class="overlay-actions"><button id="view-evidence" type="button">查看证据链</button><button id="scan-another" type="button">再验一个</button></div>
+      <div id="overlay-assessment" class="overlay-assessment" aria-label="多维核验结论"></div>
+      <div class="overlay-actions"><a id="open-full-report" href="#" target="_blank" rel="noopener">完整专业报告 ↗</a><button id="view-evidence" type="button">查看证据链</button><button id="scan-another" type="button">再验一个</button></div>
     </div>
   </div>
   <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">

@@ -748,6 +748,15 @@ function openVerdictOverlay(result) {
   const verified = [...evidenceRecords.values()].filter((record) => record.clientStatus === "一致").length;
   document.querySelector("#overlay-verified-count").textContent = `${verified}/${evidenceRecords.size}`;
   document.querySelector("#overlay-rounds").textContent = verdict.self_loop_rounds;
+  const assessment = result.assessment || [];
+  document.querySelector("#overlay-assessment").innerHTML = assessment.map((item) => {
+    const tone = ["danger", "warning"].includes(item.tone) ? " is-" + item.tone : "";
+    return '<div class="' + tone.trim() + '">'
+      + '<span>' + escapeHtml(item.title) + '</span>'
+      + '<strong>' + escapeHtml(item.value) + '</strong>'
+      + '<small>' + escapeHtml(item.advice) + '</small></div>';
+  }).join("");
+  document.querySelector("#open-full-report").href = result.report_url || "#";
   veil.classList.add("is-visible");
   veil.setAttribute("aria-hidden", "false");
 }

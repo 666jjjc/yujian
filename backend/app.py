@@ -16,6 +16,7 @@ from core.audit import AuditLog
 from core.agent import plan_team, test_model_connection, validate_agent_config
 from core.evidence import EvidenceStore
 from core.pipeline import fixture_page_provider, run
+from core.report import build_report
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "frontend"
@@ -200,7 +201,7 @@ def execute_scan(payload: object, data_root: Path | str = DEFAULT_DATA,
                       else f"{agent_result['message']} 本地规则 Agent 已继续完成核验。"})
     audit_records = [json.loads(line) for line in (out_dir / "audit.jsonl").read_text(
         encoding="utf-8").splitlines() if line]
-    return {
+    response = {
         "scan_id": scan_id,
         "summary": result["summary"],
         "scored": result["scored"],
@@ -212,6 +213,12 @@ def execute_scan(payload: object, data_root: Path | str = DEFAULT_DATA,
         "audit": audit_records,
         "agent": agent_result,
     }
+    report = build_report(response)
+    response["assessment"] = report["assessment"]
+    response["report_url"] = f"/report.html?scan={scan_id}"
+    (out_dir / "report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    return response
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -241,6 +248,14 @@ class Handler(SimpleHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == "/api/health":
             self._json(200, {"ok": True, "run_mode": "offline_fixture"})
+            return
+        report_match = re.fullmatch(r"/api/reports/([0-9a-f]{32})", path)
+        if report_match:
+            report_path = self.server.data_root / report_match.group(1) / "report.json"
+            if not report_path.exists():
+                self._json(404, {"error": "报告不存在或已被清理。"})
+                return
+            self._json(200, json.loads(report_path.read_text(encoding="utf-8")))
             return
         if path.startswith("/api/"):
             self._json(404, {"error": "API route not found"})
