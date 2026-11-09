@@ -80,13 +80,13 @@ def plan_team(api_key: str, base_url: str, model: str, official_domain: str,
     return plan
 
 
-def test_model_connection(api_key: str, base_url: str, model: str, timeout: float = 10) -> dict:
+def test_model_connection(api_key: str, base_url: str, model: str, timeout: float = 30) -> dict:
     """Send a minimal chat request to verify credentials and model availability."""
     api_key, endpoint, model = validate_agent_config(api_key, base_url, model)
     payload = {
         "model": model,
         "temperature": 0,
-        "max_tokens": 16,
+        "max_tokens": 4,
         "messages": [
             {"role": "system", "content": "You are a connection check. Reply with OK only."},
             {"role": "user", "content": "OK"},

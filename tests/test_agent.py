@@ -53,12 +53,12 @@ class AgentPlannerTest(unittest.TestCase):
 
         urlopen.return_value = Response()
         result = test_model_connection(
-            "test-key", "https://api.example.test/v1", "test-model", timeout=10)
+            "test-key", "https://api.example.test/v1", "test-model", timeout=30)
         request = urlopen.call_args.args[0]
         sent = json.loads(request.data)
         self.assertEqual(result, {"model": "test-model", "reply": "OK"})
-        self.assertEqual(sent["max_tokens"], 16)
-        self.assertEqual(urlopen.call_args.kwargs["timeout"], 10)
+        self.assertEqual(sent["max_tokens"], 4)
+        self.assertEqual(urlopen.call_args.kwargs["timeout"], 30)
 
     def test_rejects_non_https_remote_provider_url(self):
         with self.assertRaisesRegex(ValueError, "HTTPS"):

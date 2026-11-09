@@ -23,7 +23,8 @@ DEFAULT_PAGES = ROOT / "fixtures" / "pages"
 DEFAULT_DATA = ROOT / "data" / "scans"
 DOMAIN_RE = re.compile(r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
 MAX_CANDIDATES = 200
-PLANNER_TIMEOUT_SECONDS = 8
+PLANNER_TIMEOUT_SECONDS = 15
+MODEL_TEST_TIMEOUT_SECONDS = 30
 
 
 def friendly_error(error: Exception | str) -> str:
@@ -49,6 +50,10 @@ def friendly_error(error: Exception | str) -> str:
         return "模型服务不接受这个模型名称或请求，请核对模型 ID 后重试。"
     if "http 5" in detail:
         return "模型服务暂时不可用，请稍后重试。"
+    if "winerror 10060" in detail or "连接尝试失败" in detail:
+        return "无法连接模型服务地址，请检查 API 地址、代理或防火墙设置。"
+    if "winerror 10061" in detail or "积极拒绝" in detail:
+        return "模型服务拒绝了连接，请确认服务已启动且端口填写正确。"
     if "响应上限" in detail or "timed out" in detail or "timeout" in detail:
         return "模型服务响应超时，请检查网络、服务地址或稍后重试。"
     if "模型服务" in detail or "provider" in detail or "urlopen" in detail:
@@ -264,7 +269,7 @@ class Handler(SimpleHTTPRequestHandler):
                 try:
                     checked = test_model_connection(
                         payload["api_key"], payload["api_base_url"], payload["model"],
-                        timeout=10,
+                        timeout=MODEL_TEST_TIMEOUT_SECONDS,
                     )
                 except ValueError as exc:
                     self._json(400, {"error": friendly_error(exc)})

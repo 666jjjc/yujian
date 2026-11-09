@@ -58,6 +58,8 @@ class ScanApiTest(unittest.TestCase):
         self.assertIn("模型 ID", friendly_error("模型服务返回 HTTP 404"))
         self.assertIn("稍后", friendly_error("模型服务返回 HTTP 503"))
         self.assertNotIn("网络", friendly_error("模型服务返回 HTTP 400"))
+        self.assertIn("代理或防火墙", friendly_error("urlopen error WinError 10060 连接尝试失败"))
+        self.assertIn("端口", friendly_error("urlopen error WinError 10061 积极拒绝"))
         self.assertNotIn("Traceback", friendly_error("Traceback at internal.module:42"))
 
     def test_execute_scan_returns_auditable_offline_results_and_isolates_runs(self):
@@ -106,7 +108,7 @@ class ScanApiTest(unittest.TestCase):
         }, self.tmp / "runs", progress=events.append)
         planner.assert_called_once_with(
             "secret-test-key", "https://api.example.test/v1", "unit-test-model",
-            "example.com", "example", ["examp1e.com"], timeout=8,
+            "example.com", "example", ["examp1e.com"], timeout=15,
         )
         self.assertEqual(result["agent"]["status"], "active")
         self.assertEqual(result["agent"]["team_plan"], expected)
@@ -223,7 +225,7 @@ class ScanApiTest(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertEqual(result["reply"], "OK")
         tester.assert_called_once_with(
-            "test-key", "https://api.example.test/v1", "test-model", timeout=10)
+            "test-key", "https://api.example.test/v1", "test-model", timeout=30)
 
     def test_frontend_has_single_url_entry_canvas_and_eight_nodes(self):
         root = Path(__file__).resolve().parents[1] / "frontend"

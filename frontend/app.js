@@ -436,7 +436,7 @@ async function testAgentConnection() {
   }
   testAgentButton.disabled = true;
   testAgentButton.textContent = "正在测试…";
-  showSettingsFeedback("正在等待模型回应，最长 10 秒…");
+  showSettingsFeedback("正在等待模型回应，首次连接最长可能需要 30 秒…");
   try {
     const response = await fetch("/api/agent/test", {
       method: "POST",
