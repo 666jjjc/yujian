@@ -104,7 +104,7 @@ export function CourtPage() {
       <header className="court-topbar">
         <Link to="/" className="brand">
           <Logo size={24} />
-          <span className="brand-name">AI Security Court</span>
+          <span className="brand-name">域鉴</span>
         </Link>
         <div className="court-url-pill" title={targetUrl}>
           <span className="pill-label">待审网址</span>
