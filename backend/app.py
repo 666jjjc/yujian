@@ -17,11 +17,13 @@ from core.agent import plan_team, test_model_connection, validate_agent_config
 from core.evidence import EvidenceStore
 from core.pipeline import fixture_page_provider, run
 from core.report import build_report
+from core.hearing import execute_hearing, validate_hearing_request
 
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND = ROOT / "frontend"
 DEFAULT_PAGES = ROOT / "fixtures" / "pages"
 DEFAULT_DATA = ROOT / "data" / "scans"
+COURT_DIST = ROOT / "court" / "dist"
 DOMAIN_RE = re.compile(r"^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
 MAX_CANDIDATES = 200
 PLANNER_TIMEOUT_SECONDS = 15
@@ -223,9 +225,12 @@ def execute_scan(payload: object, data_root: Path | str = DEFAULT_DATA,
 
 class Handler(SimpleHTTPRequestHandler):
     server_version = "DomainReview/0.1"
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map,
+                      ".js": "text/javascript", ".mjs": "text/javascript",
+                      ".css": "text/css", ".svg": "image/svg+xml"}
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, directory=str(FRONTEND), **kwargs)
+        super().__init__(*args, directory=str(COURT_DIST if COURT_DIST.exists() else FRONTEND), **kwargs)
 
     def log_message(self, fmt, *args):
         print(f"[{self.log_date_time_string()}] {fmt % args}")
@@ -247,7 +252,17 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/api/health":
-            self._json(200, {"ok": True, "run_mode": "offline_fixture"})
+            self._json(200, {"ok": True, "run_mode": "offline_fixture",
+                             "court": {"roles": ["url", "html", "semantic", "brand", "moderator", "judge"],
+                                       "run_modes": ["offline_fixture", "live"], "max_rounds": 2}})
+            return
+        hearing_match = re.fullmatch(r"/api/hearings/([0-9a-f]{32})", path)
+        if hearing_match:
+            hearing_path = self.server.data_root / hearing_match.group(1) / "hearing.json"
+            if not hearing_path.exists():
+                self._json(404, {"error": "庭审记录不存在或尚未完成。"})
+                return
+            self._json(200, json.loads(hearing_path.read_text(encoding="utf-8")))
             return
         report_match = re.fullmatch(r"/api/reports/([0-9a-f]{32})", path)
         if report_match:
@@ -260,13 +275,22 @@ class Handler(SimpleHTTPRequestHandler):
         if path.startswith("/api/"):
             self._json(404, {"error": "API route not found"})
             return
+        self.directory = str(COURT_DIST if COURT_DIST.exists() else FRONTEND)
+        if path.startswith("/legacy/"):
+            self.directory = str(FRONTEND)
+            self.path = self.path.replace("/legacy/", "/", 1)
+        elif path in ("/report.html", "/report.js", "/report.css", "/styles.css", "/app.js"):
+            self.directory = str(FRONTEND)
+        elif path in ("/court", "/court/") and COURT_DIST.exists():
+            self.path = "/index.html"
         if path == "/":
             self.path = "/index.html"
         super().do_GET()
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path not in ("/api/scans", "/api/scans/stream", "/api/agent/test"):
+        if path not in ("/api/scans", "/api/scans/stream", "/api/agent/test",
+                        "/api/hearings", "/api/hearings/stream"):
             self._json(404, {"error": "API route not found"})
             return
         try:
@@ -274,6 +298,33 @@ class Handler(SimpleHTTPRequestHandler):
             if length <= 0 or length > 1_000_000:
                 raise ValueError("Request body must be between 1 byte and 1 MB")
             payload = json.loads(self.rfile.read(length))
+            if path.startswith("/api/hearings"):
+                validate_hearing_request(payload)
+                if path.endswith("/stream"):
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                    self.send_header("Cache-Control", "no-cache, no-transform")
+                    self.send_header("X-Accel-Buffering", "no")
+                    self.end_headers()
+
+                    def emit_hearing(event):
+                        self.wfile.write(("data: " + json.dumps(event, ensure_ascii=False) + "\n\n").encode("utf-8"))
+                        self.wfile.flush()
+
+                    try:
+                        result = execute_hearing(payload, self.server.data_root,
+                                                 self.server.pages_dir, progress=emit_hearing)
+                        emit_hearing({"done": True, "result": result})
+                    except (BrokenPipeError, ConnectionResetError):
+                        return
+                    except Exception as exc:
+                        print(f"[{self.log_date_time_string()}] hearing failed: {type(exc).__name__}")
+                        emit_hearing({"error": "本次庭审未完成，请重试。"})
+                    self.close_connection = True
+                    return
+                result = execute_hearing(payload, self.server.data_root, self.server.pages_dir)
+                self._json(200, result)
+                return
             if path == "/api/agent/test":
                 if not isinstance(payload, dict):
                     raise ValueError("Request body must be a JSON object")

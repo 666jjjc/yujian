@@ -105,6 +105,17 @@ def verify_signal(signal: dict, store: EvidenceStore) -> tuple[bool, str]:
         return False, "哈希不匹配（内容被改动过）"
 
     name = signal["name"]
+    if name in ("html_external_form", "html_hidden_form"):
+        from core.hearing import HTML_WEIGHTS, html_signal_values
+        ref = store.records[ev_id]
+        if ref.get("note") != "raw_html":
+            return False, "HTML 信号没有引用原始 HTML"
+        actual = html_signal_values(store.read_text(ev_id), ref["source_url"])[name]
+        if not actual or actual != signal["raw_value"]:
+            return False, "HTML 特征无法复算"
+        if signal["weight"] != HTML_WEIGHTS[name] or signal["weighted"] != HTML_WEIGHTS[name]:
+            return False, "HTML 风险贡献不符合规则版本"
+        return True, "ok"
     if name == "page_keyword":
         return _check_page_keyword(signal["raw_value"], store, ev_id)
     check = _DOMAIN_CHECKS.get(name)

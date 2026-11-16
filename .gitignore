@@ -3,3 +3,7 @@ __pycache__/
 out/
 data/scans/
 _tmp/
+node_modules/
+court/dist/
+court/screenshots/
+*.tsbuildinfo
