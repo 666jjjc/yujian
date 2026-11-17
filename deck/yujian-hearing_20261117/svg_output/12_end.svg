@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei" data-pptx-page-role="ending">
   <defs>
     <radialGradient id="endGlow" cx="0.5" cy="0.42" r="0.55">
-      <stop offset="0%" stop-color="#123743" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#0A0F14" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#EFE2CE" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#F7F4EF" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0A0F14"/>
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F4EF"/>
   <rect id="end-glow" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#endGlow)"/>
   <g id="p12-title" data-pptx-bounds="96 168 1088 116">
-    <text x="640" y="248" font-size="56" font-weight="bold" fill="#E9F1F7" text-anchor="middle">结论有据，判断有边界。</text>
+    <text x="640" y="248" font-size="56" font-weight="bold" fill="#1C1612" text-anchor="middle">结论有据，判断有边界。</text>
   </g>
   <g id="p12-sub" data-pptx-bounds="200 300 880 44">
-    <text x="640" y="332" font-size="22" fill="#8DA3B3" text-anchor="middle">每句判断都能点开证据；判不了的时候，我们如实说判不了。</text>
+    <text x="640" y="332" font-size="22" fill="#6B7280" text-anchor="middle">每句判断都能点开证据；判不了的时候，我们如实说判不了。</text>
   </g>
   <g id="p12-card" data-pptx-bounds="416 372 448 208">
-    <rect x="416" y="372" width="448" height="208" rx="4" fill="#101821" stroke="#3B4E5C" stroke-width="1" stroke-dasharray="6,5"/>
-    <text x="444" y="408" font-size="15" fill="#E8B04B" letter-spacing="2.2">TO BE FILLED</text>
-    <text x="444" y="446" font-size="17" fill="#8DA3B3">队名</text>
-    <text x="836" y="446" font-size="17" fill="#4E6472" text-anchor="end">—</text>
-    <text x="444" y="482" font-size="17" fill="#8DA3B3">成员</text>
-    <text x="836" y="482" font-size="17" fill="#4E6472" text-anchor="end">—</text>
-    <text x="444" y="518" font-size="17" fill="#8DA3B3">单位 / 联系方式</text>
-    <text x="836" y="518" font-size="17" fill="#4E6472" text-anchor="end">—</text>
-    <text x="444" y="554" font-size="15" fill="#5F7686">这一块留给你：提交前补齐团队信息</text>
+    <rect x="416" y="372" width="448" height="208" rx="8" fill="#FFFDF8" stroke="#DCD3C2" stroke-width="1" stroke-dasharray="6,5"/>
+    <text x="444" y="408" font-size="15" fill="#C47A28" letter-spacing="2.2">TO BE FILLED</text>
+    <text x="444" y="446" font-size="17" fill="#6B7280">队名</text>
+    <text x="836" y="446" font-size="17" fill="#8A7A68" text-anchor="end">—</text>
+    <text x="444" y="482" font-size="17" fill="#6B7280">成员</text>
+    <text x="836" y="482" font-size="17" fill="#8A7A68" text-anchor="end">—</text>
+    <text x="444" y="518" font-size="17" fill="#6B7280">单位 / 联系方式</text>
+    <text x="836" y="518" font-size="17" fill="#8A7A68" text-anchor="end">—</text>
+    <text x="444" y="554" font-size="15" fill="#7A6854">这一块留给你：提交前补齐团队信息</text>
   </g>
   <g id="p12-foot" data-pptx-bounds="96 656 1088 40">
-    <text x="640" y="676" font-size="15" fill="#4E6472" text-anchor="middle">域鉴 · 六角色会审 · 2026 未来杯</text>
+    <text x="640" y="676" font-size="15" fill="#8A7A68" text-anchor="middle">域鉴 · 六角色会审 · 2026 未来杯</text>
   </g>
 </svg>

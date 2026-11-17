@@ -4,56 +4,56 @@
   "target": "D:\\Users\\sujia\\workspace\\工作区\\未来杯-域鉴-pd\\deck\\yujian-hearing_20261117",
   "source_fingerprint": {
     "algorithm": "sha256",
-    "digest": "2bace62eac57b90af0d9cb4c7ed08062b65a3e76bfb8397e431ecef1be7d2fbb",
+    "digest": "ba9283d404e2d3f491166812a6497bf29a69490b419563e58ae479ef5043fe2c",
     "file_count": 12,
     "files": [
       {
         "file": "01_cover.svg",
-        "sha256": "613a10996166ea59391a6fde54a46e7591897775f0fc22e8758db498fd434ada"
+        "sha256": "fc7bd3cf0662897f563849d79c074ec2fa48c745b37bf313cfd1c2bfa3856a45"
       },
       {
         "file": "02_problem.svg",
-        "sha256": "b6ca1d2615adb783896ffab7c88ce042c981ba8c689f17cfbcc4b8e0125440db"
+        "sha256": "b41a1cdbde099c79229ccc7fda40b906fcad5790b25a79a7d68d24e0f36344d9"
       },
       {
         "file": "03_roles.svg",
-        "sha256": "3b1d82ccea7094525022265cbc00eca27fde572aa36b98d3f256032066ab475c"
+        "sha256": "bad7183e3686162338f583537e6a097cfd45b6dacf8ad3560c92eab64139a120"
       },
       {
         "file": "04_flow.svg",
-        "sha256": "d7b4853e0b7200c87be4dec98cddf43d7ccdd3c978fbe3cee84e2e5b5d2e9ddd"
+        "sha256": "7fb1c80ab1fbae97f1ad1e62eee9e4507be3a4d47b9bca032faaef7fb5963953"
       },
       {
         "file": "05_evidence.svg",
-        "sha256": "80469da01f322988ef67cdb56ff11414dd76f49fe36b9065edba501af742a116"
+        "sha256": "45d796327e7c3dea9c08a5136309fe427c433d701a33856296fbbee92289cf6a"
       },
       {
         "file": "06_budget.svg",
-        "sha256": "6a87ba41e3f843355768c53b22c8958cbd4b932f2eb4786fa38e774b09dac2e4"
+        "sha256": "e288a398250ca8339e86bafa50e3b1b9341f996c7f190130e7092882ac7e93b5"
       },
       {
         "file": "07_verdict.svg",
-        "sha256": "b530924b5036bed3c94265958096f928129aea2b399368b523d3b2e4e3bd7083"
+        "sha256": "3dede2394247970f5344e7dcd59c5a4e160d93b8bacbe2148483049c04163c3c"
       },
       {
         "file": "08_cases.svg",
-        "sha256": "0ce1b24645c6ff26b970891ca796f573f929581bcd53acbc847dc66644f9983c"
+        "sha256": "23bb4a84add43e02cb013f776d3a99b2bf3b304881ae51d1bab4555e735e5824"
       },
       {
         "file": "09_eval.svg",
-        "sha256": "2e8fcbc7202ad59172155112757d02293537f931f121e7a88e27255f72cd3460"
+        "sha256": "c2e14115948125257524c61c0f61b5f23afbb86f3c3217070ae5689d24b89788"
       },
       {
         "file": "10_boundary.svg",
-        "sha256": "9b18e7a7d250aed0a99cfbb0a7925618031487b1fb0992c6a1b51b99ecd77269"
+        "sha256": "2d673aa3e371377035830cf1af75002bd2d3060fe200cbdb64d09e73cf39359a"
       },
       {
         "file": "11_engine.svg",
-        "sha256": "5b8edc02b885431ab0ec37f5ea5c445e87436593454eea39a46fa703233213ad"
+        "sha256": "90c302b92ded2752c6bd27186be90cd4f74add282d5a74f428860fd34e7272db"
       },
       {
         "file": "12_end.svg",
-        "sha256": "2d855a54bb4efb18f5c796f74200cb606464e4e65a08797a3fdb6c11e1764077"
+        "sha256": "68644180ef0ba3a3a1e4cb9e0a6c326990c5e3c0ecd86626b052254932f65d5f"
       }
     ]
   },
@@ -70,7 +70,7 @@
       "issues": []
     },
     "introduced": {
-      "count": 18,
+      "count": 17,
       "issues": [
         {
           "file": "01_cover.svg",
@@ -78,11 +78,11 @@
         },
         {
           "file": "02_problem.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p02-foot:fill None -> '#4E6472'; p02-foot:font-size None -> '15'; text[36]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p02-foot:fill None -> '#8A7A68'; p02-foot:font-size None -> '15'; text[36]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "03_roles.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p03-foot:fill None -> '#4E6472'; p03-foot:font-size None -> '15'; text[47]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p03-foot:fill None -> '#8A7A68'; p03-foot:font-size None -> '15'; text[47]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "03_roles.svg",
@@ -90,11 +90,11 @@
         },
         {
           "file": "04_flow.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (12 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p04-note:fill None -> '#8DA3B3'; p04-note:font-size None -> '18'; text[56]:fill '#8DA3B3' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (12 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p04-note:fill None -> '#6B7280'; p04-note:font-size None -> '18'; text[56]:fill '#6B7280' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "05_evidence.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p05-foot:fill None -> '#4E6472'; p05-foot:font-size None -> '15'; text[41]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p05-foot:fill None -> '#8A7A68'; p05-foot:font-size None -> '15'; text[41]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "05_evidence.svg",
@@ -102,11 +102,11 @@
         },
         {
           "file": "06_budget.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p06-foot:fill None -> '#4E6472'; p06-foot:font-size None -> '15'; text[59]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p06-foot:fill None -> '#8A7A68'; p06-foot:font-size None -> '15'; text[59]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "07_verdict.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p07-foot:fill None -> '#4E6472'; p07-foot:font-size None -> '15'; text[42]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p07-foot:fill None -> '#8A7A68'; p07-foot:font-size None -> '15'; text[42]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "07_verdict.svg",
@@ -114,7 +114,7 @@
         },
         {
           "file": "08_cases.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p08-foot:fill None -> '#4E6472'; p08-foot:font-size None -> '15'; text[54]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p08-foot:fill None -> '#8A7A68'; p08-foot:font-size None -> '15'; text[54]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "08_cases.svg",
@@ -122,15 +122,11 @@
         },
         {
           "file": "09_eval.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p09-foot:fill None -> '#4E6472'; p09-foot:font-size None -> '15'; text[41]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
-        },
-        {
-          "file": "09_eval.svg",
-          "message": "Detected 3 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p09-gap\"> x=752.0, y=296.0..318.0, 2 lines; <g id=\"p09-gap\"> x=752.0, y=416.0..438.0, 2 lines; <g id=\"p09-gap\"> x=752.0, y=536.0..558.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+          "message": "Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p09-gap\"> x=752.0, y=294.0..316.0, 2 lines; <g id=\"p09-gap\"> x=752.0, y=422.0..444.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
         },
         {
           "file": "10_boundary.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p10-foot:fill None -> '#4E6472'; p10-foot:font-size None -> '15'; text[34]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p10-foot:fill None -> '#8A7A68'; p10-foot:font-size None -> '15'; text[34]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "10_boundary.svg",
@@ -138,7 +134,7 @@
         },
         {
           "file": "11_engine.svg",
-          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p11-foot:fill None -> '#4E6472'; p11-foot:font-size None -> '15'; text[34]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+          "message": "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p11-foot:fill None -> '#8A7A68'; p11-foot:font-size None -> '15'; text[34]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
         },
         {
           "file": "11_engine.svg",
@@ -170,13 +166,13 @@
       "text_elements": 321,
       "image_placements": 0,
       "icons": 0,
-      "svg_geometry_elements": 82,
+      "svg_geometry_elements": 85,
       "preset_shapes": 0,
       "page_frame_elements": 17,
       "marker_uses": 1,
       "inline_emphasis_runs": 0,
       "gradient_uses": 3,
-      "filter_uses": 0,
+      "filter_uses": 1,
       "text_effects": 0
     },
     "pages_with": {
@@ -188,18 +184,18 @@
       "formulas": 0,
       "inline_emphasis_runs": 0,
       "gradient_uses": 2,
-      "filter_uses": 0,
+      "filter_uses": 1,
       "text_effects": 0
     },
     "relationship_pages": null,
     "geometry_elements": {
       "circle": 8,
       "ellipse": 0,
-      "line": 10,
+      "line": 11,
       "path": 0,
       "polygon": 0,
       "polyline": 0,
-      "rect": 64
+      "rect": 66
     },
     "preset_names": {},
     "native_objects": {
@@ -230,7 +226,7 @@
       "info": {
         "viewbox": "0 0 1280 720",
         "carrier_receipt": {
-          "text_elements": 13,
+          "text_elements": 14,
           "images": {
             "placements": 0,
             "files": [],
@@ -240,12 +236,12 @@
           "effects": {
             "inline_emphasis_runs": 0,
             "gradient_uses": 2,
-            "filter_uses": 0,
+            "filter_uses": 1,
             "text_effects": 0
           },
           "geometry": {
             "svg_elements": {
-              "rect": 4,
+              "rect": 5,
               "circle": 0,
               "ellipse": 0,
               "line": 2,
@@ -273,11 +269,11 @@
         "fonts": [
           "Microsoft YaHei"
         ],
-        "text_elements": 13,
+        "text_elements": 14,
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "613a10996166ea59391a6fde54a46e7591897775f0fc22e8758db498fd434ada"
+      "source_sha256": "fc7bd3cf0662897f563849d79c074ec2fa48c745b37bf313cfd1c2bfa3856a45"
     },
     {
       "file": "02_problem.svg",
@@ -285,7 +281,7 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p02-foot:fill None -> '#4E6472'; p02-foot:font-size None -> '15'; text[36]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p02-foot:fill None -> '#8A7A68'; p02-foot:font-size None -> '15'; text[36]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
       ],
       "info": {
         "viewbox": "0 0 1280 720",
@@ -338,7 +334,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "b6ca1d2615adb783896ffab7c88ce042c981ba8c689f17cfbcc4b8e0125440db"
+      "source_sha256": "b41a1cdbde099c79229ccc7fda40b906fcad5790b25a79a7d68d24e0f36344d9"
     },
     {
       "file": "03_roles.svg",
@@ -346,7 +342,7 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p03-foot:fill None -> '#4E6472'; p03-foot:font-size None -> '15'; text[47]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p03-foot:fill None -> '#8A7A68'; p03-foot:font-size None -> '15'; text[47]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
         "Detected 6 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p03-c1\"> x=120.0, y=296.0..322.0, 2 lines; <g id=\"p03-c2\"> x=496.0, y=296.0..322.0, 2 lines; <g id=\"p03-c3\"> x=872.0, y=296.0..322.0, 2 lines; +3 more). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
       ],
       "info": {
@@ -399,7 +395,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "3b1d82ccea7094525022265cbc00eca27fde572aa36b98d3f256032066ab475c"
+      "source_sha256": "bad7183e3686162338f583537e6a097cfd45b6dacf8ad3560c92eab64139a120"
     },
     {
       "file": "04_flow.svg",
@@ -407,7 +403,7 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (12 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p04-note:fill None -> '#8DA3B3'; p04-note:font-size None -> '18'; text[56]:fill '#8DA3B3' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (12 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p04-note:fill None -> '#6B7280'; p04-note:font-size None -> '18'; text[56]:fill '#6B7280' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
       ],
       "info": {
         "viewbox": "0 0 1280 720",
@@ -460,7 +456,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "d7b4853e0b7200c87be4dec98cddf43d7ccdd3c978fbe3cee84e2e5b5d2e9ddd"
+      "source_sha256": "7fb1c80ab1fbae97f1ad1e62eee9e4507be3a4d47b9bca032faaef7fb5963953"
     },
     {
       "file": "05_evidence.svg",
@@ -468,7 +464,7 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p05-foot:fill None -> '#4E6472'; p05-foot:font-size None -> '15'; text[41]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p05-foot:fill None -> '#8A7A68'; p05-foot:font-size None -> '15'; text[41]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
         "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p05-panel\"> x=800.0, y=490.0..518.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
       ],
       "info": {
@@ -521,7 +517,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "80469da01f322988ef67cdb56ff11414dd76f49fe36b9065edba501af742a116"
+      "source_sha256": "45d796327e7c3dea9c08a5136309fe427c433d701a33856296fbbee92289cf6a"
     },
     {
       "file": "06_budget.svg",
@@ -529,7 +525,7 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p06-foot:fill None -> '#4E6472'; p06-foot:font-size None -> '15'; text[59]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p06-foot:fill None -> '#8A7A68'; p06-foot:font-size None -> '15'; text[59]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)"
       ],
       "info": {
         "viewbox": "0 0 1280 720",
@@ -581,7 +577,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "6a87ba41e3f843355768c53b22c8958cbd4b932f2eb4786fa38e774b09dac2e4"
+      "source_sha256": "e288a398250ca8339e86bafa50e3b1b9341f996c7f190130e7092882ac7e93b5"
     },
     {
       "file": "07_verdict.svg",
@@ -589,7 +585,7 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p07-foot:fill None -> '#4E6472'; p07-foot:font-size None -> '15'; text[42]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p07-foot:fill None -> '#8A7A68'; p07-foot:font-size None -> '15'; text[42]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
         "Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p07-right\"> x=728.0, y=540.0..568.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
       ],
       "info": {
@@ -642,7 +638,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "b530924b5036bed3c94265958096f928129aea2b399368b523d3b2e4e3bd7083"
+      "source_sha256": "3dede2394247970f5344e7dcd59c5a4e160d93b8bacbe2148483049c04163c3c"
     },
     {
       "file": "08_cases.svg",
@@ -650,7 +646,7 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p08-foot:fill None -> '#4E6472'; p08-foot:font-size None -> '15'; text[54]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p08-foot:fill None -> '#8A7A68'; p08-foot:font-size None -> '15'; text[54]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
         "Detected 3 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p08-c1\"> x=120.0, y=446.0..472.0, 2 lines; <g id=\"p08-c2\"> x=456.0, y=446.0..472.0, 2 lines; <g id=\"p08-c3\"> x=792.0, y=446.0..472.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
       ],
       "info": {
@@ -703,7 +699,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "0ce1b24645c6ff26b970891ca796f573f929581bcd53acbc847dc66644f9983c"
+      "source_sha256": "23bb4a84add43e02cb013f776d3a99b2bf3b304881ae51d1bab4555e735e5824"
     },
     {
       "file": "09_eval.svg",
@@ -711,13 +707,12 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p09-foot:fill None -> '#4E6472'; p09-foot:font-size None -> '15'; text[41]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
-        "Detected 3 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p09-gap\"> x=752.0, y=296.0..318.0, 2 lines; <g id=\"p09-gap\"> x=752.0, y=416.0..438.0, 2 lines; <g id=\"p09-gap\"> x=752.0, y=536.0..558.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
+        "Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p09-gap\"> x=752.0, y=294.0..316.0, 2 lines; <g id=\"p09-gap\"> x=752.0, y=422.0..444.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
       ],
       "info": {
         "viewbox": "0 0 1280 720",
         "carrier_receipt": {
-          "text_elements": 32,
+          "text_elements": 31,
           "images": {
             "placements": 0,
             "files": [],
@@ -732,10 +727,10 @@
           },
           "geometry": {
             "svg_elements": {
-              "rect": 4,
+              "rect": 5,
               "circle": 0,
               "ellipse": 0,
-              "line": 1,
+              "line": 2,
               "polyline": 0,
               "polygon": 0,
               "path": 0
@@ -761,11 +756,11 @@
           "Consolas",
           "Microsoft YaHei"
         ],
-        "text_elements": 32,
+        "text_elements": 31,
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "2e8fcbc7202ad59172155112757d02293537f931f121e7a88e27255f72cd3460"
+      "source_sha256": "c2e14115948125257524c61c0f61b5f23afbb86f3c3217070ae5689d24b89788"
     },
     {
       "file": "10_boundary.svg",
@@ -773,7 +768,7 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p10-foot:fill None -> '#4E6472'; p10-foot:font-size None -> '15'; text[34]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p10-foot:fill None -> '#8A7A68'; p10-foot:font-size None -> '15'; text[34]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
         "Detected 4 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p10-c1\"> x=120.0, y=302.0..326.0, 2 lines; <g id=\"p10-c2\"> x=680.0, y=302.0..326.0, 2 lines; <g id=\"p10-c3\"> x=120.0, y=474.0..498.0, 2 lines; +1 more). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
       ],
       "info": {
@@ -826,7 +821,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "9b18e7a7d250aed0a99cfbb0a7925618031487b1fb0992c6a1b51b99ecd77269"
+      "source_sha256": "2d673aa3e371377035830cf1af75002bd2d3060fe200cbdb64d09e73cf39359a"
     },
     {
       "file": "11_engine.svg",
@@ -834,7 +829,7 @@
       "exists": true,
       "errors": [],
       "warnings": [
-        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p11-foot:fill None -> '#4E6472'; p11-foot:font-size None -> '15'; text[34]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
+        "Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p11-foot:fill None -> '#8A7A68'; p11-foot:font-size None -> '15'; text[34]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)",
         "Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id=\"p11-cmd\"> x=120.0, y=270.0..334.0, 3 lines; <g id=\"p11-api\"> x=872.0, y=266.0..378.0, 5 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy=\"0\". Keep semantically independent text frames separate."
       ],
       "info": {
@@ -888,7 +883,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "5b8edc02b885431ab0ec37f5ea5c445e87436593454eea39a46fa703233213ad"
+      "source_sha256": "90c302b92ded2752c6bd27186be90cd4f74add282d5a74f428860fd34e7272db"
     },
     {
       "file": "12_end.svg",
@@ -946,7 +941,7 @@
         "tspan_elements": 0
       },
       "passed": true,
-      "source_sha256": "2d855a54bb4efb18f5c796f74200cb606464e4e65a08797a3fdb6c11e1764077"
+      "source_sha256": "68644180ef0ba3a3a1e4cb9e0a6c326990c5e3c0ecd86626b052254932f65d5f"
     }
   ]
 }

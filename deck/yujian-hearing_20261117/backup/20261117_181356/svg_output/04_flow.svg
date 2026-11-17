@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei" data-pptx-page-role="content">
+  <defs>
+    <marker id="flowArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#DCD3C2"/>
+    </marker>
+  </defs>
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F4EF"/>
+  <g id="p04-title" data-pptx-bounds="96 56 1040 108">
+    <text x="96" y="108" font-size="40" font-weight="bold" fill="#1C1612">一次庭审，八步走完</text>
+    <text x="96" y="148" font-size="22" fill="#6B7280">每一步都往同一份庭审记录里追加事件，前端按 SSE 边跑边看</text>
+  </g>
+  <line id="p04-flow-line" data-pptx-role="decoration" x1="180" y1="272" x2="1126" y2="272" stroke="#DCD3C2" stroke-width="1" marker-end="url(#flowArrow)"/>
+  <g id="p04-step1" data-pptx-bounds="96 236 132 120">
+    <circle cx="162" cy="272" r="18" fill="#F4EEE4" stroke="#A6845A" stroke-width="1.5"/>
+    <text x="162" y="279" font-size="17" fill="#A6845A" text-anchor="middle">1</text>
+    <text x="162" y="318" font-size="17" fill="#1C1612" text-anchor="middle">立案</text>
+    <text x="162" y="342" font-size="14" fill="#7A6854" text-anchor="middle">校验输入</text>
+  </g>
+  <g id="p04-step2" data-pptx-bounds="240 236 132 120">
+    <circle cx="306" cy="272" r="18" fill="#F4EEE4" stroke="#A6845A" stroke-width="1.5"/>
+    <text x="306" y="279" font-size="17" fill="#A6845A" text-anchor="middle">2</text>
+    <text x="306" y="318" font-size="17" fill="#1C1612" text-anchor="middle">采集</text>
+    <text x="306" y="342" font-size="14" fill="#7A6854" text-anchor="middle">浏览器渲染</text>
+  </g>
+  <g id="p04-step3" data-pptx-bounds="384 236 132 120">
+    <circle cx="450" cy="272" r="18" fill="#F4EEE4" stroke="#A6845A" stroke-width="1.5"/>
+    <text x="450" y="279" font-size="17" fill="#A6845A" text-anchor="middle">3</text>
+    <text x="450" y="318" font-size="17" fill="#1C1612" text-anchor="middle">专家陈词</text>
+    <text x="450" y="342" font-size="14" fill="#7A6854" text-anchor="middle">四路并行</text>
+  </g>
+  <g id="p04-step4" data-pptx-bounds="528 236 132 120">
+    <circle cx="594" cy="272" r="18" fill="#F4EEE4" stroke="#8A6A3E" stroke-width="1.5"/>
+    <text x="594" y="279" font-size="17" fill="#8A6A3E" text-anchor="middle">4</text>
+    <text x="594" y="318" font-size="17" fill="#1C1612" text-anchor="middle">会审</text>
+    <text x="594" y="342" font-size="14" fill="#7A6854" text-anchor="middle">主持人找共识</text>
+  </g>
+  <g id="p04-step5" data-pptx-bounds="672 236 132 120">
+    <circle cx="738" cy="272" r="18" fill="#F4EEE4" stroke="#8A6A3E" stroke-width="1.5"/>
+    <text x="738" y="279" font-size="17" fill="#8A6A3E" text-anchor="middle">5</text>
+    <text x="738" y="318" font-size="17" fill="#1C1612" text-anchor="middle">补证</text>
+    <text x="738" y="342" font-size="14" fill="#7A6854" text-anchor="middle">最多一次</text>
+  </g>
+  <g id="p04-step6" data-pptx-bounds="816 236 132 120">
+    <circle cx="882" cy="272" r="18" fill="#F4EEE4" stroke="#8A6A3E" stroke-width="1.5"/>
+    <text x="882" y="279" font-size="17" fill="#8A6A3E" text-anchor="middle">6</text>
+    <text x="882" y="318" font-size="17" fill="#1C1612" text-anchor="middle">复核</text>
+    <text x="882" y="342" font-size="14" fill="#7A6854" text-anchor="middle">只看新证据</text>
+  </g>
+  <g id="p04-step7" data-pptx-bounds="960 236 132 120">
+    <circle cx="1026" cy="272" r="18" fill="#F4EEE4" stroke="#C47A28" stroke-width="1.5"/>
+    <text x="1026" y="279" font-size="17" fill="#C47A28" text-anchor="middle">7</text>
+    <text x="1026" y="318" font-size="17" fill="#1C1612" text-anchor="middle">终判</text>
+    <text x="1026" y="342" font-size="14" fill="#7A6854" text-anchor="middle">法官定档</text>
+  </g>
+  <g id="p04-step8" data-pptx-bounds="1104 236 80 120">
+    <circle cx="1144" cy="272" r="18" fill="#F4EEE4" stroke="#C47A28" stroke-width="1.5"/>
+    <text x="1144" y="279" font-size="17" fill="#C47A28" text-anchor="middle">8</text>
+    <text x="1144" y="318" font-size="17" fill="#1C1612" text-anchor="middle">报告</text>
+    <text x="1144" y="342" font-size="14" fill="#7A6854" text-anchor="middle">落盘</text>
+  </g>
+  <g id="p04-events" data-pptx-bounds="96 392 1088 128">
+    <rect x="96" y="392" width="1088" height="128" rx="8" fill="#FFFDF8" stroke="#E7DCC9" stroke-width="1"/>
+    <text x="120" y="428" font-size="15" fill="#7A6854" letter-spacing="2.4">EVENT STREAM</text>
+    <text x="120" y="466" font-size="17" fill="#3A3128" font-family="Consolas">speech  ·  agent_start  ·  finding  ·  tool_start  ·  tool_result  ·  fallback  ·  verdict</text>
+    <text x="120" y="498" font-size="15" fill="#6B7280">最后一帧带 done 与完整报告；中途任何一步失败都写 fallback，不留空白</text>
+  </g>
+  <g id="p04-note" data-pptx-bounds="96 540 1088 84">
+    <text x="96" y="572" font-size="18" fill="#6B7280">第二轮只在分歧时开：主持人判定四份陈词没达成共识，才让专家再看一次。</text>
+    <text x="96" y="600" font-size="18" fill="#6B7280">补证也只开一次，抓不到就如实写「未核验」，不拿推测补位。</text>
+  </g>
+  <g id="p04-foot" data-pptx-bounds="96 660 1088 34">
+    <text x="96" y="680" font-size="15" fill="#8A7A68">接口：POST /api/hearings/stream（SSE）· GET /api/hearings/&lt;id&gt;</text>
+    <text x="1184" y="680" font-size="15" fill="#8A7A68" text-anchor="end">04</text>
+  </g>
+</svg>

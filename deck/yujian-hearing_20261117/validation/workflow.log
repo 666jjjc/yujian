@@ -253,3 +253,41 @@ stdout:
     [PPTX] D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\exports\yujian-hearing_20261117_141901.pptx
     [REPORT] D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\validation\yujian-hearing_20261117_141901.report.json
 === 2026-11-17T06:19:02.897Z END run=ee83deacf734 elapsed_ms=4701 output_lines=49 retained=6 omitted=43 ===
+
+=== 2026-11-17T10:13:36.341Z PYTHON run=ea820ea97e66 ===
+cwd: D:\Users\sujia\workspace\工作区
+argv: ["C:\\Users\\sujia\\AppData\\Local\\Programs\\Python\\Python314\\python.exe", "C:/Users/sujia/.dsh/skills/ppt-master/scripts/svg_quality_checker.py", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Quick roster declares no deck language: put lang="<BCP-47>" (vi-VN, he-IL, ...) on the first page's root <svg>; export reads it for run proofing language, right-to-left defaults, theme script slots and docProps (advisory)
+  [WARN] 02_problem.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p02-foot:fill None -> '#8A7A68'; p02-foot:font-size None -> '15'; text[36]:fill '#8A7A68' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [OK] 12_end.svg - Passed
+  [SUMMARY] Check Summary
+  Total files: 12
+    [OK] Fully passed: 1 (8%)
+    [WARN] With warnings: 11 (91%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 17       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 12 | text: 321 | images: 0 | icons: 0
+    Geometry: SVG elements 85 | native presets 0 | page-frame elements 17 | marker uses 1
+  [REPORT] JSON quality report exported: D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\validation\svg_quality_report.json
+=== 2026-11-17T10:13:40.044Z END run=ea820ea97e66 elapsed_ms=3702 output_lines=68 retained=19 omitted=49 ===
+
+=== 2026-11-17T10:13:53.831Z PYTHON run=1b1565bcfd20 ===
+cwd: D:\Users\sujia\workspace\工作区
+argv: ["C:\\Users\\sujia\\AppData\\Local\\Programs\\Python\\Python314\\python.exe", "C:/Users/sujia/.dsh/skills/ppt-master/scripts/svg_to_pptx.py", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117", "--quick-generate", "--no-notes"]
+stderr:
+  Warning: no deck language declared (root <svg lang="..."> on the first page, or --primary-language); using legacy per-run language detection.
+stdout:
+  [Done] Saved: D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\exports\yujian-hearing_20261117_181356.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=12 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=17
+    [PPTX] D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\exports\yujian-hearing_20261117_181356.pptx
+    [REPORT] D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\validation\yujian-hearing_20261117_181356.report.json
+=== 2026-11-17T10:13:57.994Z END run=1b1565bcfd20 elapsed_ms=4162 output_lines=49 retained=6 omitted=43 ===

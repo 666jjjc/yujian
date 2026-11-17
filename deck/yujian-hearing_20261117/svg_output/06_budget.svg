@@ -1,72 +1,72 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei" data-pptx-page-role="content">
-  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0A0F14"/>
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F7F4EF"/>
   <g id="p06-title" data-pptx-bounds="96 56 1040 108">
-    <text x="96" y="108" font-size="40" font-weight="bold" fill="#E9F1F7">预算写死在代码里，不靠自觉</text>
-    <text x="96" y="148" font-size="22" fill="#8DA3B3">八个上限同时生效：超出即熔断，不继续烧 token，也不继续敲对方站点</text>
+    <text x="96" y="108" font-size="40" font-weight="bold" fill="#1C1612">预算写死在代码里，不靠自觉</text>
+    <text x="96" y="148" font-size="22" fill="#6B7280">八个上限同时生效：超出即熔断，不继续烧 token，也不继续敲对方站点</text>
   </g>
   <g id="p06-k1" data-pptx-bounds="96 200 246 152">
-    <rect x="96" y="200" width="246" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
-    <text x="120" y="256" font-size="44" font-weight="bold" fill="#E9F1F7">2</text>
-    <text x="164" y="256" font-size="17" fill="#8DA3B3">轮</text>
-    <text x="120" y="292" font-size="17" fill="#C7D6E1">庭审轮次</text>
-    <text x="120" y="320" font-size="15" fill="#5F7686">仅在分歧时开第二轮</text>
+    <rect x="96" y="200" width="246" height="152" rx="8" fill="#FFFDF8" stroke="#E7DCC9" stroke-width="1"/>
+    <text x="120" y="256" font-size="44" font-weight="bold" fill="#1C1612">2</text>
+    <text x="164" y="256" font-size="17" fill="#6B7280">轮</text>
+    <text x="120" y="292" font-size="17" fill="#3A3128">庭审轮次</text>
+    <text x="120" y="320" font-size="15" fill="#7A6854">仅在分歧时开第二轮</text>
   </g>
   <g id="p06-k2" data-pptx-bounds="376 200 246 152">
-    <rect x="376" y="200" width="246" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
-    <text x="400" y="256" font-size="44" font-weight="bold" fill="#E9F1F7">1</text>
-    <text x="426" y="256" font-size="17" fill="#8DA3B3">次</text>
-    <text x="400" y="292" font-size="17" fill="#C7D6E1">补证</text>
-    <text x="400" y="320" font-size="15" fill="#5F7686">抓不到就写「未核验」</text>
+    <rect x="376" y="200" width="246" height="152" rx="8" fill="#FFFDF8" stroke="#E7DCC9" stroke-width="1"/>
+    <text x="400" y="256" font-size="44" font-weight="bold" fill="#1C1612">1</text>
+    <text x="426" y="256" font-size="17" fill="#6B7280">次</text>
+    <text x="400" y="292" font-size="17" fill="#3A3128">补证</text>
+    <text x="400" y="320" font-size="15" fill="#7A6854">抓不到就写「未核验」</text>
   </g>
   <g id="p06-k3" data-pptx-bounds="656 200 246 152">
-    <rect x="656" y="200" width="246" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
-    <text x="680" y="256" font-size="44" font-weight="bold" fill="#E9F1F7">11</text>
-    <text x="734" y="256" font-size="17" fill="#8DA3B3">次</text>
-    <text x="680" y="292" font-size="17" fill="#C7D6E1">模型调用</text>
-    <text x="680" y="320" font-size="15" fill="#5F7686">4×2 + 2 + 1，算得出来</text>
+    <rect x="656" y="200" width="246" height="152" rx="8" fill="#FFFDF8" stroke="#E7DCC9" stroke-width="1"/>
+    <text x="680" y="256" font-size="44" font-weight="bold" fill="#1C1612">11</text>
+    <text x="734" y="256" font-size="17" fill="#6B7280">次</text>
+    <text x="680" y="292" font-size="17" fill="#3A3128">模型调用</text>
+    <text x="680" y="320" font-size="15" fill="#7A6854">4×2 + 2 + 1，算得出来</text>
   </g>
   <g id="p06-k4" data-pptx-bounds="936 200 246 152">
-    <rect x="936" y="200" width="246" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
-    <text x="960" y="256" font-size="44" font-weight="bold" fill="#E9F1F7">8</text>
-    <text x="994" y="256" font-size="17" fill="#8DA3B3">次</text>
-    <text x="960" y="292" font-size="17" fill="#C7D6E1">对目标站请求</text>
-    <text x="960" y="320" font-size="15" fill="#5F7686">含 robots.txt 与重定向</text>
+    <rect x="936" y="200" width="246" height="152" rx="8" fill="#FFFDF8" stroke="#E7DCC9" stroke-width="1"/>
+    <text x="960" y="256" font-size="44" font-weight="bold" fill="#1C1612">8</text>
+    <text x="994" y="256" font-size="17" fill="#6B7280">次</text>
+    <text x="960" y="292" font-size="17" fill="#3A3128">对目标站请求</text>
+    <text x="960" y="320" font-size="15" fill="#7A6854">含 robots.txt 与重定向</text>
   </g>
   <g id="p06-k5" data-pptx-bounds="96 372 246 152">
-    <rect x="96" y="372" width="246" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
-    <text x="120" y="428" font-size="44" font-weight="bold" fill="#E9F1F7">128</text>
-    <text x="212" y="428" font-size="17" fill="#8DA3B3">KiB</text>
-    <text x="120" y="464" font-size="17" fill="#C7D6E1">单响应上限</text>
-    <text x="120" y="492" font-size="15" fill="#5F7686">只读文本，不下载文件</text>
+    <rect x="96" y="372" width="246" height="152" rx="8" fill="#FFFDF8" stroke="#E7DCC9" stroke-width="1"/>
+    <text x="120" y="428" font-size="44" font-weight="bold" fill="#1C1612">128</text>
+    <text x="212" y="428" font-size="17" fill="#6B7280">KiB</text>
+    <text x="120" y="464" font-size="17" fill="#3A3128">单响应上限</text>
+    <text x="120" y="492" font-size="15" fill="#7A6854">只读文本，不下载文件</text>
   </g>
   <g id="p06-k6" data-pptx-bounds="376 372 246 152">
-    <rect x="376" y="372" width="246" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
-    <text x="400" y="428" font-size="44" font-weight="bold" fill="#E9F1F7">8</text>
-    <text x="434" y="428" font-size="17" fill="#8DA3B3">秒</text>
-    <text x="400" y="464" font-size="17" fill="#C7D6E1">单请求超时</text>
-    <text x="400" y="492" font-size="15" fill="#5F7686">超时记 failed，不重试</text>
+    <rect x="376" y="372" width="246" height="152" rx="8" fill="#FFFDF8" stroke="#E7DCC9" stroke-width="1"/>
+    <text x="400" y="428" font-size="44" font-weight="bold" fill="#1C1612">8</text>
+    <text x="434" y="428" font-size="17" fill="#6B7280">秒</text>
+    <text x="400" y="464" font-size="17" fill="#3A3128">单请求超时</text>
+    <text x="400" y="492" font-size="15" fill="#7A6854">超时记 failed，不重试</text>
   </g>
   <g id="p06-k7" data-pptx-bounds="656 372 246 152">
-    <rect x="656" y="372" width="246" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
-    <text x="680" y="428" font-size="44" font-weight="bold" fill="#E9F1F7">30</text>
-    <text x="734" y="428" font-size="17" fill="#8DA3B3">秒</text>
-    <text x="680" y="464" font-size="17" fill="#C7D6E1">整轮取证上限</text>
-    <text x="680" y="492" font-size="15" fill="#5F7686">到点就带着已有证据收工</text>
+    <rect x="656" y="372" width="246" height="152" rx="8" fill="#FFFDF8" stroke="#E7DCC9" stroke-width="1"/>
+    <text x="680" y="428" font-size="44" font-weight="bold" fill="#1C1612">30</text>
+    <text x="734" y="428" font-size="17" fill="#6B7280">秒</text>
+    <text x="680" y="464" font-size="17" fill="#3A3128">整轮取证上限</text>
+    <text x="680" y="492" font-size="15" fill="#7A6854">到点就带着已有证据收工</text>
   </g>
   <g id="p06-k8" data-pptx-bounds="936 372 246 152">
-    <rect x="936" y="372" width="246" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
-    <text x="960" y="428" font-size="44" font-weight="bold" fill="#E9F1F7">15</text>
-    <text x="1014" y="428" font-size="17" fill="#8DA3B3">秒</text>
-    <text x="960" y="464" font-size="17" fill="#C7D6E1">模型单次超时</text>
-    <text x="960" y="492" font-size="15" fill="#5F7686">超时降级为规则模式</text>
+    <rect x="936" y="372" width="246" height="152" rx="8" fill="#FFFDF8" stroke="#E7DCC9" stroke-width="1"/>
+    <text x="960" y="428" font-size="44" font-weight="bold" fill="#1C1612">15</text>
+    <text x="1014" y="428" font-size="17" fill="#6B7280">秒</text>
+    <text x="960" y="464" font-size="17" fill="#3A3128">模型单次超时</text>
+    <text x="960" y="492" font-size="15" fill="#7A6854">超时降级为规则模式</text>
   </g>
   <g id="p06-note" data-pptx-bounds="96 548 1086 92">
-    <rect x="96" y="548" width="1086" height="92" rx="4" fill="#121A21"/>
-    <text x="120" y="582" font-size="18" fill="#C7D6E1">降级不是失败：模型超时或输出不合规，整轮退回规则模式，结论照样出，只是措辞变朴素。</text>
-    <text x="120" y="612" font-size="15" fill="#5F7686">报告里会写明本轮用的是模式还是模型、调用了几次、哪一步降级了。</text>
+    <rect x="96" y="548" width="1086" height="92" rx="8" fill="#F4EEE4"/>
+    <text x="120" y="582" font-size="18" fill="#3A3128">降级不是失败：模型超时或输出不合规，整轮退回规则模式，结论照样出，只是措辞变朴素。</text>
+    <text x="120" y="612" font-size="15" fill="#7A6854">报告里会写明本轮用的是模式还是模型、调用了几次、哪一步降级了。</text>
   </g>
   <g id="p06-foot" data-pptx-bounds="96 660 1086 34">
-    <text x="96" y="680" font-size="15" fill="#4E6472">常量：core/court_models.py（11 / 15s）· core/web_evidence.py（8 次 / 128 KiB / 8s / 30s）</text>
-    <text x="1182" y="680" font-size="15" fill="#4E6472" text-anchor="end">06</text>
+    <text x="96" y="680" font-size="15" fill="#8A7A68">常量：core/court_models.py（11 / 15s）· core/web_evidence.py（8 次 / 128 KiB / 8s / 30s）</text>
+    <text x="1182" y="680" font-size="15" fill="#8A7A68" text-anchor="end">06</text>
   </g>
 </svg>
