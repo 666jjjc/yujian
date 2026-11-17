@@ -1,0 +1,94 @@
+{
+  "roles": {
+    "body": {
+      "family": "\"Microsoft YaHei\"",
+      "size": 22.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 4.3,
+      "latin_chars_per_100px": 8.8,
+      "caps_chars_per_100px": 8.2,
+      "digits_chars_per_100px": 7.8,
+      "citation_chars_per_100px": 8.2,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "foot": {
+      "family": "\"Microsoft YaHei\"",
+      "size": 15.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 6.3,
+      "latin_chars_per_100px": 13.0,
+      "caps_chars_per_100px": 12.0,
+      "digits_chars_per_100px": 11.5,
+      "citation_chars_per_100px": 12.1,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "h1": {
+      "family": "\"Microsoft YaHei\"",
+      "size": 40.0,
+      "weight": "bold",
+      "cjk_chars_per_100px": 2.4,
+      "latin_chars_per_100px": 4.6,
+      "caps_chars_per_100px": 4.3,
+      "digits_chars_per_100px": 4.1,
+      "citation_chars_per_100px": 4.3,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "h2": {
+      "family": "\"Microsoft YaHei\"",
+      "size": 28.0,
+      "weight": "bold",
+      "cjk_chars_per_100px": 3.4,
+      "latin_chars_per_100px": 6.6,
+      "caps_chars_per_100px": 6.1,
+      "digits_chars_per_100px": 5.8,
+      "citation_chars_per_100px": 6.1,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "hero": {
+      "family": "\"Microsoft YaHei\"",
+      "size": 88.0,
+      "weight": "bold",
+      "cjk_chars_per_100px": 1.1,
+      "latin_chars_per_100px": 2.1,
+      "caps_chars_per_100px": 1.9,
+      "digits_chars_per_100px": 1.9,
+      "citation_chars_per_100px": 1.9,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "mono": {
+      "family": "\"Consolas\"",
+      "size": 16.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.9,
+      "latin_chars_per_100px": 10.6,
+      "caps_chars_per_100px": 10.1,
+      "digits_chars_per_100px": 10.7,
+      "citation_chars_per_100px": 10.6,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "small": {
+      "family": "\"Microsoft YaHei\"",
+      "size": 17.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.5,
+      "latin_chars_per_100px": 11.4,
+      "caps_chars_per_100px": 10.5,
+      "digits_chars_per_100px": 10.1,
+      "citation_chars_per_100px": 10.5,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    }
+  },
+  "script_samples": {},
+  "source": "--role",
+  "generated_at": "2026-11-17T06:14:25Z",
+  "notes": [
+    "rates for h1, h2, hero are measured at bold weight"
+  ]
+}

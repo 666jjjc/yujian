@@ -1,0 +1,255 @@
+
+=== 2026-11-17T06:12:06.783Z NOTE id=cade6395e778 ===
+Project initialized: profile=quick; path=D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117
+
+=== 2026-11-17T06:12:18.851Z PYTHON run=b73db948228f ===
+cwd: D:\Users\sujia\workspace\工作区
+argv: ["C:\\Users\\sujia\\AppData\\Local\\Programs\\Python\\Python314\\python.exe", "C:/Users/sujia/.dsh/skills/ppt-master/scripts/project_manager.py", "import-sources", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/01-白皮书-v1.md", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/03-六角色法庭.md", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/README.md"]
+stdout:
+  [OK] Imported sources into: D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117
+=== 2026-11-17T06:12:20.412Z END run=b73db948228f elapsed_ms=1561 output_lines=9 retained=1 omitted=8 ===
+
+=== 2026-11-17T06:14:24.982Z PYTHON run=c241cbf06ca2 ===
+cwd: D:\Users\sujia\.dsh\skills\ppt-master
+argv: ["C:\\Users\\sujia\\AppData\\Local\\Programs\\Python\\Python314\\python.exe", "scripts/text_measure.py", "calibrate", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117", "--role", "hero:\"Microsoft YaHei\":88:bold", "--role", "h1:\"Microsoft YaHei\":40:bold", "--role", "h2:\"Microsoft YaHei\":28:bold", "--role", "body:\"Microsoft YaHei\":22", "--role", "small:\"Microsoft YaHei\":17", "--role", "foot:\"Microsoft YaHei\":15", "--role", "mono:\"Consolas\":16"]
+=== 2026-11-17T06:14:25.387Z END run=c241cbf06ca2 elapsed_ms=404 output_lines=15 retained=0 omitted=15 ===
+
+=== 2026-11-17T06:17:48.576Z PYTHON run=89dd04d49864 ===
+cwd: D:\Users\sujia\.dsh\skills\ppt-master
+argv: ["C:\\Users\\sujia\\AppData\\Local\\Programs\\Python\\Python314\\python.exe", "scripts/svg_quality_checker.py", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117", "--quick-generate", "--canonical-authoring", "--stage", "early"]
+stdout:
+  [ERROR] 01_cover.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <g id="cover-title"> data-pptx-bounds overlaps <g id="cover-sub"> data-pptx-bounds by 420.0px x 2.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="cover-sub"> data-pptx-bounds overlaps <g id="cover-meta"> data-pptx-bounds by 176.0px x 36.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="cover-lead"> data-pptx-bounds overlaps <g id="cover-meta"> data-pptx-bounds by 196.0px x 34.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <text> (x=96, y=680; text='深渊之王组 · 未来杯 · 2026 年…') exceeds <g id="cover-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(357.2, 685.2), container (96.0, 648.0)-(856.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Quick roster declares no deck language: put lang="<BCP-47>" (vi-VN, he-IL, ...) on the first page's root <svg>; export reads it for run proofing language, right-to-left defaults, theme script slots and docProps (advisory)
+  [ERROR] 02_problem.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='来源：必应搜索结果页，2026-11-0…') exceeds <g id="p02-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(393.6, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='02') exceeds <g id="p02-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p02-foot:fill None -> '#4E6472'; p02-foot:font-size None -> '15'; text[36]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [ERROR] 03_roles.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='实现：core/hearing.py 编…') exceeds <g id="p03-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(582.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='03') exceeds <g id="p03-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p03-foot:fill None -> '#4E6472'; p03-foot:font-size None -> '15'; text[47]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 6 paragraph-like line run(s) split across sibling <text> elements (<g id="p03-c1"> x=120.0, y=296.0..322.0, 2 lines; <g id="p03-c2"> x=496.0, y=296.0..322.0, 2 lines; <g id="p03-c3"> x=872.0, y=296.0..322.0, 2 lines; +3 more). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 04_flow.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='接口：POST /api/hearing…') exceeds <g id="p04-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(608.3, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='04') exceeds <g id="p04-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (12 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p04-note:fill None -> '#8DA3B3'; p04-note:font-size None -> '18'; text[56]:fill '#8DA3B3' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [ERROR] 05_evidence.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=424; text='RULES') exceeds <g id="p05-rules"> data-pptx-bounds on the vertical axis: content (96.0, 411.2)-(152.7, 429.2), container (96.0, 424.0)-(736.0, 620.0), overflow horizontal 0.0%, vertical 6.5% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=96, y=680; text='实现：core/verifier.py（…') exceeds <g id="p05-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(678.5, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='05') exceeds <g id="p05-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p05-foot:fill None -> '#4E6472'; p05-foot:font-size None -> '15'; text[41]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="p05-panel"> x=800.0, y=490.0..518.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 06_budget.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='常量：core/court_models…') exceeds <g id="p06-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(812.5, 685.2), container (96.0, 648.0)-(1182.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1182, y=680; text='06') exceeds <g id="p06-foot"> data-pptx-bounds on the vertical axis: content (1164.6, 667.2)-(1182.0, 685.2), container (96.0, 648.0)-(1182.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p06-foot:fill None -> '#4E6472'; p06-foot:font-size None -> '15'; text[59]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [ERROR] 07_verdict.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='实现：domain/features.p…') exceeds <g id="p07-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(667.4, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='07') exceeds <g id="p07-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p07-foot:fill None -> '#4E6472'; p07-foot:font-size None -> '15'; text[42]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="p07-right"> x=728.0, y=540.0..568.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 08_cases.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='填法：跑完后把 data/scans/<…') exceeds <g id="p08-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(585.9, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='08') exceeds <g id="p08-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p08-foot:fill None -> '#4E6472'; p08-foot:font-size None -> '15'; text[54]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 3 paragraph-like line run(s) split across sibling <text> elements (<g id="p08-c1"> x=120.0, y=446.0..472.0, 2 lines; <g id="p08-c2"> x=456.0, y=446.0..472.0, 2 lines; <g id="p08-c3"> x=792.0, y=446.0..472.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [WARN] 09_eval.svg - Passed (with warnings)
+     viewBox: 0 0 1280 720
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p09-foot:fill None -> '#4E6472'; p09-foot:font-size None -> '15'; text[41]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 3 paragraph-like line run(s) split across sibling <text> elements (<g id="p09-gap"> x=752.0, y=296.0..318.0, 2 lines; <g id="p09-gap"> x=752.0, y=416.0..438.0, 2 lines; <g id="p09-gap"> x=752.0, y=536.0..558.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 10_boundary.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='对应白皮书 §6 合规与伦理；拒绝分支见…') exceeds <g id="p10-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(654.8, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='10') exceeds <g id="p10-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p10-foot:fill None -> '#4E6472'; p10-foot:font-size None -> '15'; text[34]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 4 paragraph-like line run(s) split across sibling <text> elements (<g id="p10-c1"> x=120.0, y=302.0..326.0, 2 lines; <g id="p10-c2"> x=680.0, y=302.0..326.0, 2 lines; <g id="p10-c3"> x=120.0, y=474.0..498.0, 2 lines; +1 more). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 11_engine.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='101 个测试：python -m un…') exceeds <g id="p11-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(514.7, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='11') exceeds <g id="p11-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p11-foot:fill None -> '#4E6472'; p11-foot:font-size None -> '15'; text[34]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="p11-cmd"> x=120.0, y=270.0..334.0, 3 lines; <g id="p11-api"> x=872.0, y=266.0..378.0, 5 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 12_end.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=640, y=676; text='域鉴 · 六角色会审 · 2026 未来…') exceeds <g id="p12-foot"> data-pptx-bounds on the vertical axis: content (522.9, 663.2)-(757.1, 681.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 27.9% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+  [SUMMARY] Check Summary
+  Total files: 12
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 1 (8%)
+    [ERROR] With errors: 11 (91%)
+  Provenance categories:
+    blocking: 24         hard findings; gate also requires exit 0
+    introduced: 18       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 12 | text: 321 | images: 0 | icons: 0
+    Geometry: SVG elements 82 | native presets 0 | page-frame elements 17 | marker uses 1
+    Effects: inline emphasis 0 (pages 0) | gradients 3 (pages 2) | filters 0 (pages 0) | text effects 0 (pages 0)
+    Native objects: charts 0 | tables 0 | formulas 0
+    Presets: (none)
+    Pages carrying a preset or connector: 0
+=== 2026-11-17T06:17:51.681Z END run=89dd04d49864 elapsed_ms=3104 output_lines=94 retained=83 omitted=11 ===
+
+=== 2026-11-17T06:18:05.478Z PYTHON run=5c6748054902 ===
+cwd: D:\Users\sujia\.dsh\skills\ppt-master
+argv: ["C:\\Users\\sujia\\AppData\\Local\\Programs\\Python\\Python314\\python.exe", "scripts/svg_quality_checker.py", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117", "--quick-generate", "--canonical-authoring", "--stage", "early"]
+stdout:
+  [ERROR] 01_cover.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <g id="cover-title"> data-pptx-bounds overlaps <g id="cover-sub"> data-pptx-bounds by 420.0px x 2.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="cover-sub"> data-pptx-bounds overlaps <g id="cover-meta"> data-pptx-bounds by 176.0px x 36.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="cover-lead"> data-pptx-bounds overlaps <g id="cover-meta"> data-pptx-bounds by 196.0px x 34.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <text> (x=96, y=680; text='深渊之王组 · 未来杯 · 2026 年…') exceeds <g id="cover-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(357.2, 685.2), container (96.0, 648.0)-(856.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Quick roster declares no deck language: put lang="<BCP-47>" (vi-VN, he-IL, ...) on the first page's root <svg>; export reads it for run proofing language, right-to-left defaults, theme script slots and docProps (advisory)
+  [ERROR] 02_problem.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='来源：必应搜索结果页，2026-11-0…') exceeds <g id="p02-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(393.6, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='02') exceeds <g id="p02-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p02-foot:fill None -> '#4E6472'; p02-foot:font-size None -> '15'; text[36]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [ERROR] 03_roles.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='实现：core/hearing.py 编…') exceeds <g id="p03-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(582.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='03') exceeds <g id="p03-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p03-foot:fill None -> '#4E6472'; p03-foot:font-size None -> '15'; text[47]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 6 paragraph-like line run(s) split across sibling <text> elements (<g id="p03-c1"> x=120.0, y=296.0..322.0, 2 lines; <g id="p03-c2"> x=496.0, y=296.0..322.0, 2 lines; <g id="p03-c3"> x=872.0, y=296.0..322.0, 2 lines; +3 more). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 04_flow.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='接口：POST /api/hearing…') exceeds <g id="p04-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(608.3, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='04') exceeds <g id="p04-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (12 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p04-note:fill None -> '#8DA3B3'; p04-note:font-size None -> '18'; text[56]:fill '#8DA3B3' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [ERROR] 05_evidence.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=424; text='RULES') exceeds <g id="p05-rules"> data-pptx-bounds on the vertical axis: content (96.0, 411.2)-(152.7, 429.2), container (96.0, 424.0)-(736.0, 620.0), overflow horizontal 0.0%, vertical 6.5% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=96, y=680; text='实现：core/verifier.py（…') exceeds <g id="p05-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(678.5, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='05') exceeds <g id="p05-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p05-foot:fill None -> '#4E6472'; p05-foot:font-size None -> '15'; text[41]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="p05-panel"> x=800.0, y=490.0..518.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 06_budget.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='常量：core/court_models…') exceeds <g id="p06-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(812.5, 685.2), container (96.0, 648.0)-(1182.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1182, y=680; text='06') exceeds <g id="p06-foot"> data-pptx-bounds on the vertical axis: content (1164.6, 667.2)-(1182.0, 685.2), container (96.0, 648.0)-(1182.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p06-foot:fill None -> '#4E6472'; p06-foot:font-size None -> '15'; text[59]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [ERROR] 07_verdict.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='实现：domain/features.p…') exceeds <g id="p07-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(667.4, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='07') exceeds <g id="p07-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p07-foot:fill None -> '#4E6472'; p07-foot:font-size None -> '15'; text[42]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 1 paragraph-like line run(s) split across sibling <text> elements (<g id="p07-right"> x=728.0, y=540.0..568.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 08_cases.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='填法：跑完后把 data/scans/<…') exceeds <g id="p08-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(585.9, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='08') exceeds <g id="p08-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p08-foot:fill None -> '#4E6472'; p08-foot:font-size None -> '15'; text[54]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 3 paragraph-like line run(s) split across sibling <text> elements (<g id="p08-c1"> x=120.0, y=446.0..472.0, 2 lines; <g id="p08-c2"> x=456.0, y=446.0..472.0, 2 lines; <g id="p08-c3"> x=792.0, y=446.0..472.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [WARN] 09_eval.svg - Passed (with warnings)
+     viewBox: 0 0 1280 720
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p09-foot:fill None -> '#4E6472'; p09-foot:font-size None -> '15'; text[41]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 3 paragraph-like line run(s) split across sibling <text> elements (<g id="p09-gap"> x=752.0, y=296.0..318.0, 2 lines; <g id="p09-gap"> x=752.0, y=416.0..438.0, 2 lines; <g id="p09-gap"> x=752.0, y=536.0..558.0, 2 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 10_boundary.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='对应白皮书 §6 合规与伦理；拒绝分支见…') exceeds <g id="p10-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(654.8, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='10') exceeds <g id="p10-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p10-foot:fill None -> '#4E6472'; p10-foot:font-size None -> '15'; text[34]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 4 paragraph-like line run(s) split across sibling <text> elements (<g id="p10-c1"> x=120.0, y=302.0..326.0, 2 lines; <g id="p10-c2"> x=680.0, y=302.0..326.0, 2 lines; <g id="p10-c3"> x=120.0, y=474.0..498.0, 2 lines; +1 more). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 11_engine.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=96, y=680; text='101 个测试：python -m un…') exceeds <g id="p11-foot"> data-pptx-bounds on the vertical axis: content (96.0, 667.2)-(514.7, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1184, y=680; text='11') exceeds <g id="p11-foot"> data-pptx-bounds on the vertical axis: content (1166.6, 667.2)-(1184.0, 685.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 43.3% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p11-foot:fill None -> '#4E6472'; p11-foot:font-size None -> '15'; text[34]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Detected 2 paragraph-like line run(s) split across sibling <text> elements (<g id="p11-cmd"> x=120.0, y=270.0..334.0, 3 lines; <g id="p11-api"> x=872.0, y=266.0..378.0, 5 lines). If each run is one prose paragraph, combine it into one <text>: keep its first line as direct text and use direct <tspan> children with the parent x and positive relative dy values for later lines. An all-<tspan> form may start with dy="0". Keep semantically independent text frames separate.
+  [ERROR] 12_end.svg - Failed
+     viewBox: 0 0 1280 720
+     [ERROR] <text> (x=640, y=676; text='域鉴 · 六角色会审 · 2026 未来…') exceeds <g id="p12-foot"> data-pptx-bounds on the vertical axis: content (522.9, 663.2)-(757.1, 681.2), container (96.0, 648.0)-(1184.0, 674.0), overflow horizontal 0.0%, vertical 27.9% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+  [SUMMARY] Check Summary
+  Total files: 12
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 1 (8%)
+    [ERROR] With errors: 11 (91%)
+  Provenance categories:
+    blocking: 24         hard findings; gate also requires exit 0
+    introduced: 18       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 12 | text: 321 | images: 0 | icons: 0
+    Geometry: SVG elements 82 | native presets 0 | page-frame elements 17 | marker uses 1
+    Effects: inline emphasis 0 (pages 0) | gradients 3 (pages 2) | filters 0 (pages 0) | text effects 0 (pages 0)
+    Native objects: charts 0 | tables 0 | formulas 0
+    Presets: (none)
+    Pages carrying a preset or connector: 0
+=== 2026-11-17T06:18:08.297Z END run=5c6748054902 elapsed_ms=2819 output_lines=94 retained=83 omitted=11 ===
+
+=== 2026-11-17T06:18:38.783Z PYTHON run=b1599db8f41a ===
+cwd: D:\Users\sujia\.dsh\skills\ppt-master
+argv: ["C:\\Users\\sujia\\AppData\\Local\\Programs\\Python\\Python314\\python.exe", "scripts/svg_quality_checker.py", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117", "--quick-generate", "--canonical-authoring", "--stage", "early"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Quick roster declares no deck language: put lang="<BCP-47>" (vi-VN, he-IL, ...) on the first page's root <svg>; export reads it for run proofing language, right-to-left defaults, theme script slots and docProps (advisory)
+  [WARN] 02_problem.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p02-foot:fill None -> '#4E6472'; p02-foot:font-size None -> '15'; text[36]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [OK] 12_end.svg - Passed
+  [SUMMARY] Check Summary
+  Total files: 12
+    [OK] Fully passed: 1 (8%)
+    [WARN] With warnings: 11 (91%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 18       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 12 | text: 321 | images: 0 | icons: 0
+    Geometry: SVG elements 82 | native presets 0 | page-frame elements 17 | marker uses 1
+=== 2026-11-17T06:18:41.528Z END run=b1599db8f41a elapsed_ms=2745 output_lines=68 retained=18 omitted=50 ===
+
+=== 2026-11-17T06:18:54.874Z PYTHON run=a6e22422735c ===
+cwd: D:\Users\sujia\.dsh\skills\ppt-master
+argv: ["C:\\Users\\sujia\\AppData\\Local\\Programs\\Python\\Python314\\python.exe", "scripts/svg_quality_checker.py", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117", "--quick-generate", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_cover.svg - Passed (with warnings)
+     [WARN] Quick roster declares no deck language: put lang="<BCP-47>" (vi-VN, he-IL, ...) on the first page's root <svg>; export reads it for run proofing language, right-to-left defaults, theme script slots and docProps (advisory)
+  [WARN] 02_problem.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (6 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): p02-foot:fill None -> '#4E6472'; p02-foot:font-size None -> '15'; text[36]:fill '#4E6472' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+  [OK] 12_end.svg - Passed
+  [SUMMARY] Check Summary
+  Total files: 12
+    [OK] Fully passed: 1 (8%)
+    [WARN] With warnings: 11 (91%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 18       advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 12 | text: 321 | images: 0 | icons: 0
+    Geometry: SVG elements 82 | native presets 0 | page-frame elements 17 | marker uses 1
+  [REPORT] JSON quality report exported: D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\validation\svg_quality_report.json
+=== 2026-11-17T06:18:57.680Z END run=a6e22422735c elapsed_ms=2805 output_lines=69 retained=19 omitted=50 ===
+
+=== 2026-11-17T06:18:58.196Z PYTHON run=ee83deacf734 ===
+cwd: D:\Users\sujia\.dsh\skills\ppt-master
+argv: ["C:\\Users\\sujia\\AppData\\Local\\Programs\\Python\\Python314\\python.exe", "scripts/svg_to_pptx.py", "D:/Users/sujia/workspace/工作区/未来杯-域鉴-pd/deck/yujian-hearing_20261117", "--quick-generate", "--no-notes"]
+stderr:
+  Warning: no deck language declared (root <svg lang="..."> on the first page, or --primary-language); using legacy per-run language detection.
+stdout:
+  [Done] Saved: D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\exports\yujian-hearing_20261117_141901.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=12 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=18
+    [PPTX] D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\exports\yujian-hearing_20261117_141901.pptx
+    [REPORT] D:\Users\sujia\workspace\工作区\未来杯-域鉴-pd\deck\yujian-hearing_20261117\validation\yujian-hearing_20261117_141901.report.json
+=== 2026-11-17T06:19:02.897Z END run=ee83deacf734 elapsed_ms=4701 output_lines=49 retained=6 omitted=43 ===

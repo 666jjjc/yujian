@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0A0F14"/>
+  <g id="p09-title" data-pptx-bounds="96 56 1040 108">
+    <text x="96" y="108" font-size="40" font-weight="bold" fill="#E9F1F7">101 个测试，三项还没测</text>
+    <text x="96" y="148" font-size="22" fill="#8DA3B3">测试跑得动是本钱；没跑到的部分写清楚，是底线</text>
+  </g>
+  <g id="p09-tests" data-pptx-bounds="96 188 600 392">
+    <text x="96" y="212" font-size="15" fill="#5F7686" letter-spacing="2.4">UNITTEST · 12 MODULES · 101 PASS</text>
+    <text x="96" y="256" font-size="17" fill="#C7D6E1" font-family="Consolas">test_domain_features</text>
+    <text x="600" y="256" font-size="19" fill="#E9F1F7" text-anchor="end">17</text>
+    <text x="96" y="292" font-size="17" fill="#C7D6E1" font-family="Consolas">test_api</text>
+    <text x="600" y="292" font-size="19" fill="#E9F1F7" text-anchor="end">16</text>
+    <text x="96" y="328" font-size="17" fill="#C7D6E1" font-family="Consolas">test_hearing</text>
+    <text x="600" y="328" font-size="19" fill="#E9F1F7" text-anchor="end">16</text>
+    <text x="96" y="364" font-size="17" fill="#C7D6E1" font-family="Consolas">test_guards</text>
+    <text x="600" y="364" font-size="19" fill="#E9F1F7" text-anchor="end">12</text>
+    <text x="96" y="400" font-size="17" fill="#C7D6E1" font-family="Consolas">test_end_to_end</text>
+    <text x="600" y="400" font-size="19" fill="#E9F1F7" text-anchor="end">10</text>
+    <text x="96" y="436" font-size="17" fill="#C7D6E1" font-family="Consolas">test_verifier / test_web_evidence</text>
+    <text x="600" y="436" font-size="19" fill="#E9F1F7" text-anchor="end">7 / 7</text>
+    <text x="96" y="472" font-size="17" fill="#C7D6E1" font-family="Consolas">test_agent / test_schema</text>
+    <text x="600" y="472" font-size="19" fill="#E9F1F7" text-anchor="end">6 / 5</text>
+    <text x="96" y="508" font-size="17" fill="#C7D6E1" font-family="Consolas">test_court_models / test_report</text>
+    <text x="600" y="508" font-size="19" fill="#E9F1F7" text-anchor="end">3 / 2</text>
+    <line x1="96" y1="524" x2="600" y2="524" stroke="#22303C" stroke-width="1"/>
+    <text x="96" y="558" font-size="16" fill="#5F7686">python -m unittest discover -s tests -t .</text>
+  </g>
+  <g id="p09-gap" data-pptx-bounds="728 188 456 392">
+    <text x="728" y="212" font-size="15" fill="#5F7686" letter-spacing="2.4">NOT MEASURED</text>
+    <rect x="728" y="232" width="456" height="104" rx="4" fill="#101821" stroke="#E8B04B" stroke-width="1"/>
+    <text x="752" y="268" font-size="19" fill="#E9F1F7">真实密钥跑完整庭审</text>
+    <text x="752" y="296" font-size="15" fill="#8DA3B3">本机没有可用密钥，模型链路只做了</text>
+    <text x="752" y="318" font-size="15" fill="#8DA3B3">连接测试与降级路径验证</text>
+    <rect x="728" y="352" width="456" height="104" rx="4" fill="#101821" stroke="#E8B04B" stroke-width="1"/>
+    <text x="752" y="388" font-size="19" fill="#E9F1F7">公网实测取证</text>
+    <text x="752" y="416" font-size="15" fill="#8DA3B3">本机对境外站点直连超时，取证链路</text>
+    <text x="752" y="438" font-size="15" fill="#8DA3B3">在夹具页上验证，未在公网跑通</text>
+    <rect x="728" y="472" width="456" height="104" rx="4" fill="#101821" stroke="#E8B04B" stroke-width="1"/>
+    <text x="752" y="508" font-size="19" fill="#E9F1F7">准确率与召回率</text>
+    <text x="752" y="536" font-size="15" fill="#8DA3B3">还没有标注数据集，任何百分比现在</text>
+    <text x="752" y="558" font-size="15" fill="#8DA3B3">都只能叫猜</text>
+  </g>
+  <g id="p09-foot" data-pptx-bounds="96 626 1088 62">
+    <text x="96" y="652" font-size="15" fill="#4E6472">这三项不是「以后再补」，而是白皮书 §3.3 里明写的边界：没测就不报数。</text>
+    <text x="1184" y="680" font-size="15" fill="#4E6472" text-anchor="end">09</text>
+  </g>
+</svg>

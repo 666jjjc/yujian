@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0A0F14"/>
+  <g id="p05-title" data-pptx-bounds="96 56 1040 108">
+    <text x="96" y="108" font-size="40" font-weight="bold" fill="#E9F1F7">每句结论，都要指到一条证据</text>
+    <text x="96" y="148" font-size="22" fill="#8DA3B3">证据原文存哈希，结论只许引用编号，验证器逐条复算</text>
+  </g>
+  <g id="p05-chain" data-pptx-bounds="96 192 640 216">
+    <text x="96" y="224" font-size="15" fill="#5F7686" letter-spacing="2.4">CHAIN</text>
+    <rect x="96" y="240" width="200" height="84" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="116" y="272" font-size="18" fill="#E9F1F7">取证</text>
+    <text x="116" y="300" font-size="15" fill="#8DA3B3">原文 + SHA-256</text>
+    <rect x="320" y="240" width="200" height="84" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="340" y="272" font-size="18" fill="#E9F1F7">引用</text>
+    <text x="340" y="300" font-size="15" fill="#8DA3B3">观察挂 ev_00N</text>
+    <rect x="544" y="240" width="192" height="84" rx="4" fill="#101821" stroke="#5FD3E8" stroke-width="1"/>
+    <text x="564" y="272" font-size="18" fill="#E9F1F7">复算</text>
+    <text x="564" y="300" font-size="15" fill="#8DA3B3">不一致即降级</text>
+    <text x="300" y="288" font-size="20" fill="#3B4E5C" text-anchor="middle">→</text>
+    <text x="524" y="288" font-size="20" fill="#3B4E5C" text-anchor="middle">→</text>
+  </g>
+  <g id="p05-rules" data-pptx-bounds="96 408 640 192">
+    <text x="96" y="424" font-size="15" fill="#5F7686" letter-spacing="2.4">RULES</text>
+    <text x="96" y="464" font-size="18" fill="#C7D6E1">01　模型只能挑维度、改措辞，不能改判定档位</text>
+    <text x="96" y="504" font-size="18" fill="#C7D6E1">02　观察没挂证据编号，进不了结论</text>
+    <text x="96" y="544" font-size="18" fill="#C7D6E1">03　证据原文改一个字节，复算立刻对不上</text>
+    <text x="96" y="590" font-size="16" fill="#5F7686">前端可以当场点「校验全链」，也可以点「篡改」</text>
+  </g>
+  <g id="p05-panel" data-pptx-bounds="776 192 408 428">
+    <rect x="776" y="192" width="408" height="428" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="800" y="228" font-size="15" fill="#5F7686" letter-spacing="2.4">TAMPER TEST</text>
+    <text x="800" y="272" font-size="17" fill="#8DA3B3">校验全链</text>
+    <text x="1160" y="272" font-size="30" font-weight="bold" fill="#57C98A" text-anchor="end">4 / 4</text>
+    <text x="800" y="300" font-size="15" fill="#5F7686">四条证据全部对得上原文</text>
+    <line x1="800" y1="326" x2="1160" y2="326" stroke="#22303C" stroke-width="1"/>
+    <text x="800" y="364" font-size="17" fill="#8DA3B3">改一个字符后</text>
+    <text x="1160" y="364" font-size="30" font-weight="bold" fill="#F2707A" text-anchor="end">3 / 4</text>
+    <text x="800" y="392" font-size="15" fill="#5F7686">那条结论当场变红，不再参与判定</text>
+    <line x1="800" y1="418" x2="1160" y2="418" stroke="#22303C" stroke-width="1"/>
+    <text x="800" y="456" font-size="15" fill="#5F7686">验证器覆盖</text>
+    <text x="800" y="490" font-size="16" fill="#C7D6E1">域名相似度 · 同形字 · TLD</text>
+    <text x="800" y="518" font-size="16" fill="#C7D6E1">品牌词 · 可疑词缀 · 页面关键词</text>
+    <text x="800" y="566" font-size="15" fill="#5F7686">六类检查，逐条复算，不抽样</text>
+  </g>
+  <g id="p05-foot" data-pptx-bounds="96 660 1088 34">
+    <text x="96" y="680" font-size="15" fill="#4E6472">实现：core/verifier.py（verify_chain）· 证据存 data/scans/&lt;id&gt;/evidence/</text>
+    <text x="1184" y="680" font-size="15" fill="#4E6472" text-anchor="end">05</text>
+  </g>
+</svg>

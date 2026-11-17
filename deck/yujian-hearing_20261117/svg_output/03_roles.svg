@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0A0F14"/>
+  <g id="p03-title" data-pptx-bounds="96 56 1040 108">
+    <text x="96" y="108" font-size="40" font-weight="bold" fill="#E9F1F7">六个角色，各管一件事</text>
+    <text x="96" y="148" font-size="22" fill="#8DA3B3">四位专家分头取证，主持人找共识，法官下终判</text>
+  </g>
+  <g id="p03-c1" data-pptx-bounds="96 190 336 156">
+    <rect x="96" y="190" width="336" height="156" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="120" y="224" font-size="15" fill="#5FD3E8" letter-spacing="2">01 SPECIALIST</text>
+    <text x="120" y="262" font-size="22" font-weight="bold" fill="#E9F1F7">URL 分析</text>
+    <text x="120" y="296" font-size="17" fill="#8DA3B3">看域名本身：编辑距离、同形字、</text>
+    <text x="120" y="322" font-size="17" fill="#8DA3B3">TLD 与品牌词是否对得上</text>
+  </g>
+  <g id="p03-c2" data-pptx-bounds="472 190 336 156">
+    <rect x="472" y="190" width="336" height="156" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="496" y="224" font-size="15" fill="#5FD3E8" letter-spacing="2">02 SPECIALIST</text>
+    <text x="496" y="262" font-size="22" font-weight="bold" fill="#E9F1F7">HTML 结构</text>
+    <text x="496" y="296" font-size="17" fill="#8DA3B3">看页面骨架：外链表单、隐藏表单、</text>
+    <text x="496" y="322" font-size="17" fill="#8DA3B3">跳转与下载入口挂在哪个域名</text>
+  </g>
+  <g id="p03-c3" data-pptx-bounds="848 190 336 156">
+    <rect x="848" y="190" width="336" height="156" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="872" y="224" font-size="15" fill="#5FD3E8" letter-spacing="2">03 SPECIALIST</text>
+    <text x="872" y="262" font-size="22" font-weight="bold" fill="#E9F1F7">内容语义</text>
+    <text x="872" y="296" font-size="17" fill="#8DA3B3">看正文在承诺什么：破解、免费、</text>
+    <text x="872" y="322" font-size="17" fill="#8DA3B3">诱导关闭安全软件</text>
+  </g>
+  <g id="p03-c4" data-pptx-bounds="96 366 336 156">
+    <rect x="96" y="366" width="336" height="156" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="120" y="400" font-size="15" fill="#5FD3E8" letter-spacing="2">04 SPECIALIST</text>
+    <text x="120" y="438" font-size="22" font-weight="bold" fill="#E9F1F7">品牌身份</text>
+    <text x="120" y="472" font-size="17" fill="#8DA3B3">看它声称是谁：商标词、官方口吻、</text>
+    <text x="120" y="498" font-size="17" fill="#8DA3B3">与真实官网的一致性</text>
+  </g>
+  <g id="p03-c5" data-pptx-bounds="472 366 336 156">
+    <rect x="472" y="366" width="336" height="156" rx="4" fill="#101821" stroke="#7C8CF8" stroke-width="1"/>
+    <text x="496" y="400" font-size="15" fill="#7C8CF8" letter-spacing="2">05 MODERATOR</text>
+    <text x="496" y="438" font-size="22" font-weight="bold" fill="#E9F1F7">主持人</text>
+    <text x="496" y="472" font-size="17" fill="#8DA3B3">比对四份陈词，找出分歧点，</text>
+    <text x="496" y="498" font-size="17" fill="#8DA3B3">决定要不要开第二轮</text>
+  </g>
+  <g id="p03-c6" data-pptx-bounds="848 366 336 156">
+    <rect x="848" y="366" width="336" height="156" rx="4" fill="#101821" stroke="#E8B04B" stroke-width="1"/>
+    <text x="872" y="400" font-size="15" fill="#E8B04B" letter-spacing="2">06 JUDGE</text>
+    <text x="872" y="438" font-size="22" font-weight="bold" fill="#E9F1F7">法官</text>
+    <text x="872" y="472" font-size="17" fill="#8DA3B3">只依据庭上出现过的证据下判，</text>
+    <text x="872" y="498" font-size="17" fill="#8DA3B3">证据不足就判不了</text>
+  </g>
+  <g id="p03-note" data-pptx-bounds="96 552 1088 70">
+    <rect x="96" y="552" width="1088" height="70" rx="4" fill="#121A21"/>
+    <text x="120" y="584" font-size="18" fill="#C7D6E1">第七个参与者不是角色，是一段代码：验证器只做复算，不发表意见。</text>
+    <text x="120" y="610" font-size="15" fill="#5F7686">它拿证据原文重跑一遍规则，对不上就把结论降级——所以模型说错话也改不了判定结果。</text>
+  </g>
+  <g id="p03-foot" data-pptx-bounds="96 660 1088 34">
+    <text x="96" y="680" font-size="15" fill="#4E6472">实现：core/hearing.py 编排 · core/court_models.py 角色提示词</text>
+    <text x="1184" y="680" font-size="15" fill="#4E6472" text-anchor="end">03</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei" data-pptx-page-role="cover">
+  <defs>
+    <radialGradient id="coverGlow" cx="0.78" cy="0.30" r="0.62">
+      <stop offset="0%" stop-color="#123743" stop-opacity="0.90"/>
+      <stop offset="55%" stop-color="#0D1A22" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0A0F14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentRule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5FD3E8"/>
+      <stop offset="100%" stop-color="#5FD3E8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0A0F14"/>
+  <rect id="cover-glow" data-pptx-role="decoration" x="0" y="0" width="1280" height="720" fill="url(#coverGlow)"/>
+  <rect id="cover-rule-top" data-pptx-role="decoration" x="96" y="128" width="200" height="2" fill="url(#accentRule)"/>
+  <g id="cover-kicker" data-pptx-bounds="96 160 640 26">
+    <text x="96" y="178" font-size="15" fill="#5FD3E8" letter-spacing="3.4">MULTI-AGENT COURT · 多智能体会审</text>
+  </g>
+  <g id="cover-title" data-pptx-bounds="96 226 420 106">
+    <text x="96" y="302" font-size="88" font-weight="bold" fill="#E9F1F7">域鉴</text>
+  </g>
+  <g id="cover-sub" data-pptx-bounds="96 334 660 36">
+    <text x="96" y="358" font-size="28" font-weight="bold" fill="#C7D6E1">一个会开庭审理的下载页核验台</text>
+  </g>
+  <g id="cover-lead" data-pptx-bounds="96 388 660 34">
+    <text x="96" y="412" font-size="22" fill="#8DA3B3">六个角色轮流发问，每条结论都能点回原文。</text>
+  </g>
+  <g id="cover-meta" data-pptx-bounds="800 250 384 226">
+    <rect x="800" y="250" width="384" height="226" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="832" y="292" font-size="15" fill="#5F7686" letter-spacing="2.6">ONE HEARING</text>
+    <text x="832" y="334" font-size="17" fill="#8DA3B3">证据条数</text>
+    <text x="1152" y="334" font-size="22" font-weight="bold" fill="#E9F1F7" text-anchor="end">4</text>
+    <text x="832" y="372" font-size="17" fill="#8DA3B3">可视角色</text>
+    <text x="1152" y="372" font-size="22" font-weight="bold" fill="#E9F1F7" text-anchor="end">6</text>
+    <text x="832" y="410" font-size="17" fill="#8DA3B3">模型调用上限</text>
+    <text x="1152" y="410" font-size="22" font-weight="bold" fill="#E9F1F7" text-anchor="end">11 次</text>
+    <line x1="832" y1="432" x2="1152" y2="432" stroke="#22303C" stroke-width="1"/>
+    <text x="832" y="458" font-size="15" fill="#5F7686">只判页面分发行为，不判文件安全</text>
+  </g>
+  <g id="cover-foot" data-pptx-bounds="96 660 1088 34">
+    <line x1="96" y1="650" x2="1184" y2="650" stroke="#1B2830" stroke-width="1"/>
+    <text x="96" y="680" font-size="15" fill="#5F7686">深渊之王组 · 未来杯 · 2026 年 11 月</text>
+  </g>
+</svg>

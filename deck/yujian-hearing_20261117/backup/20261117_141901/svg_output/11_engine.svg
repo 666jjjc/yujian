@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0A0F14"/>
+  <g id="p11-title" data-pptx-bounds="96 56 1040 108">
+    <text x="96" y="108" font-size="40" font-weight="bold" fill="#E9F1F7">三条命令，本机跑起来</text>
+    <text x="96" y="148" font-size="22" fill="#8DA3B3">Python 3.11+ 与 Node 22.18+，不需要数据库，也不需要云服务</text>
+  </g>
+  <g id="p11-cmd" data-pptx-bounds="96 196 720 216">
+    <rect x="96" y="196" width="720" height="216" rx="4" fill="#0D151C" stroke="#22303C" stroke-width="1"/>
+    <text x="120" y="230" font-size="15" fill="#5F7686" letter-spacing="2.2">QUICK START</text>
+    <text x="120" y="270" font-size="16" fill="#5FD3E8" font-family="Consolas">npm --prefix court ci</text>
+    <text x="120" y="302" font-size="16" fill="#5FD3E8" font-family="Consolas">npm --prefix court run build</text>
+    <text x="120" y="334" font-size="16" fill="#5FD3E8" font-family="Consolas">python -m backend.app --port 8000</text>
+    <text x="120" y="368" font-size="15" fill="#8DA3B3">浏览器打开 http://127.0.0.1:8000，输入一个下载页地址即可</text>
+    <text x="120" y="392" font-size="15" fill="#5F7686">旧版扫描页与接口保留在 /legacy/ 与 /api/scans</text>
+  </g>
+  <g id="p11-api" data-pptx-bounds="848 196 336 216">
+    <rect x="848" y="196" width="336" height="216" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="872" y="230" font-size="15" fill="#5F7686" letter-spacing="2.2">API</text>
+    <text x="872" y="266" font-size="15" fill="#C7D6E1" font-family="Consolas">POST /api/hearings/stream</text>
+    <text x="872" y="294" font-size="15" fill="#C7D6E1" font-family="Consolas">POST /api/hearings</text>
+    <text x="872" y="322" font-size="15" fill="#C7D6E1" font-family="Consolas">GET  /api/hearings/&lt;id&gt;</text>
+    <text x="872" y="350" font-size="15" fill="#C7D6E1" font-family="Consolas">POST /api/agent/test</text>
+    <text x="872" y="378" font-size="15" fill="#C7D6E1" font-family="Consolas">GET  /api/health</text>
+  </g>
+  <g id="p11-stack" data-pptx-bounds="96 436 1088 128">
+    <text x="96" y="462" font-size="15" fill="#5F7686" letter-spacing="2.4">STACK</text>
+    <rect x="96" y="478" width="346" height="86" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="120" y="510" font-size="18" fill="#E9F1F7">后端</text>
+    <text x="120" y="538" font-size="15" fill="#8DA3B3">Python 标准库 http · 无框架</text>
+    <rect x="466" y="478" width="346" height="86" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="490" y="510" font-size="18" fill="#E9F1F7">前端</text>
+    <text x="490" y="538" font-size="15" fill="#8DA3B3">React + Vite 构建，静态产物</text>
+    <rect x="836" y="478" width="348" height="86" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="860" y="510" font-size="18" fill="#E9F1F7">存储</text>
+    <text x="860" y="538" font-size="15" fill="#8DA3B3">data/scans/&lt;id&gt;/ 下的 JSON 与证据</text>
+  </g>
+  <g id="p11-foot" data-pptx-bounds="96 660 1088 34">
+    <text x="96" y="680" font-size="15" fill="#4E6472">101 个测试：python -m unittest discover -s tests -t .</text>
+    <text x="1184" y="680" font-size="15" fill="#4E6472" text-anchor="end">11</text>
+  </g>
+</svg>

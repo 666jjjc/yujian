@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Microsoft YaHei" data-pptx-page-role="content">
+  <rect id="page-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#0A0F14"/>
+  <g id="p10-title" data-pptx-bounds="96 56 1040 108">
+    <text x="96" y="108" font-size="40" font-weight="bold" fill="#E9F1F7">四条线，我们不越</text>
+    <text x="96" y="148" font-size="22" fill="#8DA3B3">少做什么，比多做什么更能说明这是不是一个可信的工具</text>
+  </g>
+  <g id="p10-c1" data-pptx-bounds="96 196 528 152">
+    <rect x="96" y="196" width="528" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="120" y="232" font-size="15" fill="#F2707A" letter-spacing="2.2">01 SCOPE</text>
+    <text x="120" y="270" font-size="22" font-weight="bold" fill="#E9F1F7">不判文件是否安全</text>
+    <text x="120" y="302" font-size="17" fill="#8DA3B3">不下载、不运行、不查毒；只说「这个页面在做什么」，</text>
+    <text x="120" y="326" font-size="17" fill="#8DA3B3">不说「这个文件没问题」。</text>
+  </g>
+  <g id="p10-c2" data-pptx-bounds="656 196 528 152">
+    <rect x="656" y="196" width="528" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="680" y="232" font-size="15" fill="#F2707A" letter-spacing="2.2">02 LEGAL</text>
+    <text x="680" y="270" font-size="22" font-weight="bold" fill="#E9F1F7">不做法律定性</text>
+    <text x="680" y="302" font-size="17" fill="#8DA3B3">只输出「涉嫌」「需人工复核」这类风险提示，</text>
+    <text x="680" y="326" font-size="17" fill="#8DA3B3">不写「侵权」「诈骗」。</text>
+  </g>
+  <g id="p10-c3" data-pptx-bounds="96 368 528 152">
+    <rect x="96" y="368" width="528" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="120" y="404" font-size="15" fill="#5FD3E8" letter-spacing="2.2">03 FETCH</text>
+    <text x="120" y="442" font-size="22" font-weight="bold" fill="#E9F1F7">只读页面文本</text>
+    <text x="120" y="474" font-size="17" fill="#8DA3B3">先看 robots.txt，单次最多 8 个请求、128 KiB 封顶，</text>
+    <text x="120" y="498" font-size="17" fill="#8DA3B3">不执行下载、不留文件、不绕验证码。</text>
+  </g>
+  <g id="p10-c4" data-pptx-bounds="656 368 528 152">
+    <rect x="656" y="368" width="528" height="152" rx="4" fill="#101821" stroke="#22303C" stroke-width="1"/>
+    <text x="680" y="404" font-size="15" fill="#5FD3E8" letter-spacing="2.2">04 DATA</text>
+    <text x="680" y="442" font-size="22" font-weight="bold" fill="#E9F1F7">密钥只在内存里</text>
+    <text x="680" y="474" font-size="17" fill="#8DA3B3">模型密钥存进程内存，不写盘、不回显、</text>
+    <text x="680" y="498" font-size="17" fill="#8DA3B3">不进报告；庭审记录可随时删。</text>
+  </g>
+  <g id="p10-note" data-pptx-bounds="96 540 1088 84">
+    <text x="96" y="572" font-size="18" fill="#C7D6E1">这四条不是免责声明，是设计约束：每一条都对应代码里的一个拒绝分支。</text>
+    <text x="96" y="602" font-size="15" fill="#5F7686">被验证码拦下就写「未核验」，抓取失败就写「覆盖不足」——判不了的时候，我们说判不了。</text>
+  </g>
+  <g id="p10-foot" data-pptx-bounds="96 660 1088 34">
+    <text x="96" y="680" font-size="15" fill="#4E6472">对应白皮书 §6 合规与伦理；拒绝分支见 backend/app.py 与 core/hearing.py</text>
+    <text x="1184" y="680" font-size="15" fill="#4E6472" text-anchor="end">10</text>
+  </g>
+</svg>
